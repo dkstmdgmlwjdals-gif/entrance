@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>수능애 · 2027 정시 환산점수 비교 및 유불리 빠른 진단</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <span class="text-xs font-black text-blue-700 tracking-wide">내신수능교육1번지</span>
+        <h1 class="text-lg sm:text-xl font-black text-slate-900">수능애 · 2027 정시 유불리 비교 포털</h1>
+      </div>
+      <div class="flex items-center gap-2 text-xs font-bold">
+        <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">카톡 ID: 두 공부</span>
+        <a href="tel:010-5769-9021" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white hover:bg-slate-800">010-5769-9021</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-8 space-y-8">
+    <!-- 1. 인라인 빠른 유불리 진단기 -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-black text-slate-900">2027 인문계열 반영비율 · 사탐 3% 가산점 빠른 비교</h2>
+          <p class="text-xs text-slate-500 mt-0.5">표준점수·백분위(또는 예상 등급)를 입력하면 수학 반영비율이 낮고 국어·탐구에 유리한 대학 순으로 비교합니다.</p>
+        </div>
+        <button type="button" onclick="fillExample()" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 text-xs font-extrabold cursor-pointer">
+          예시 성적 넣기 (언매132/확통121/영1/사탐쌍1)
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">국어 백분위</label>
+          <input id="in-kor" type="number" min="0" max="100" value="96" oninput="calcCompare()" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-black text-center" />
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">수학 백분위</label>
+          <input id="in-math" type="number" min="0" max="100" value="80" oninput="calcCompare()" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-black text-center" />
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">영어 등급</label>
+          <select id="in-eng" onchange="calcCompare()" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-black text-center">
+            <option value="1" selected>1등급</option>
+            <option value="2">2등급</option>
+            <option value="3">3등급</option>
+            <option value="4">4등급</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">사탐1 백분위</label>
+          <input id="in-t1" type="number" min="0" max="100" value="97" oninput="calcCompare()" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-black text-center" />
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">사탐2 백분위</label>
+          <input id="in-t2" type="number" min="0" max="100" value="96" oninput="calcCompare()" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-black text-center" />
+        </div>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-slate-200">
+        <table class="w-full text-left text-xs border-collapse min-w-[600px]">
+          <thead>
+            <tr class="bg-slate-900 text-white font-bold">
+              <th class="py-2.5 px-3">대학 · 유형</th>
+              <th class="py-2.5 px-3 text-center">국어</th>
+              <th class="py-2.5 px-3 text-center">수학</th>
+              <th class="py-2.5 px-3 text-center">탐구</th>
+              <th class="py-2.5 px-3 text-center">영어</th>
+              <th class="py-2.5 px-3 text-center">사탐 가산</th>
+              <th class="py-2.5 px-3 text-right">환산 참고점</th>
+              <th class="py-2.5 px-3">핵심 포인트</th>
+            </tr>
+          </thead>
+          <tbody id="compare-tbody" class="divide-y divide-slate-100 bg-white"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. index-v2 vs index-v3 핵심 비교 -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-3">
+      <h2 class="text-base sm:text-lg font-black text-slate-900">go-university 버전 비교 (v2 vs v3)</h2>
+      <div class="overflow-x-auto rounded-xl border border-slate-200">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="bg-slate-100 text-slate-800 font-black border-b border-slate-200">
+              <th class="py-2.5 px-3">구분</th>
+              <th class="py-2.5 px-3">index-v2.html</th>
+              <th class="py-2.5 px-3">index-v3.html (권장)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr>
+              <td class="py-2.5 px-3 font-bold">예측 계산식</td>
+              <td class="py-2.5 px-3">사탐 3% 가산 + 인문 반영비율 + 24H 보정</td>
+              <td class="py-2.5 px-3">동일 (정확도 기준 같음)</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-bold">계열 필터·배지</td>
+              <td class="py-2.5 px-3">기본 필터 유지</td>
+              <td class="py-2.5 px-3 font-bold text-blue-700">인문/자연/통합 드롭다운 + 전형 비율 배지</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-bold">2차 표·리포트</td>
+              <td class="py-2.5 px-3">기존 열 구성</td>
+              <td class="py-2.5 px-3 font-bold text-blue-700">사탐가산·수/국탐 전용 열 추가</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. 실전 3단계 안내 -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-1.5">
+        <span class="text-xs font-black text-blue-700">STEP 1</span>
+        <h3 class="text-sm font-black text-slate-900">성적 입력 및 계열 필터</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">수능 성적표의 표준점수·백분위·선택과목을 입력하고 계열(인문/자연/통합)을 구분해 확인합니다.</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-1.5">
+        <span class="text-xs font-black text-blue-700">STEP 2</span>
+        <h3 class="text-sm font-black text-slate-900">2차 표에서 유불리 검증</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">사탐 가산점과 수학 비중(20~25% 이하)을 비교해 내 성적의 감점을 최소화하는 모집단위를 고릅니다.</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-1.5">
+        <span class="text-xs font-black text-blue-700">STEP 3</span>
+        <h3 class="text-sm font-black text-slate-900">공식 입결·모집요강 대조</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">최종 후보 3~4곳은 대교협 어디가 및 대학 입학처 발표 수치로 보정 후 원서를 확정합니다.</p>
+      </div>
+    </section>
+
+    <!-- 4. 바로가기 -->
+    <section class="bg-slate-900 text-white rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h3 class="text-sm font-black">수능애 운영 서비스 바로가기</h3>
+        <p class="text-xs text-slate-400 mt-0.5">기존 배포 중인 정시·내신·자습 포털과 함께 사용하세요.</p>
+      </div>
+      <div class="flex flex-wrap gap-2 text-xs font-bold">
+        <a href="https://go-university.vercel.app/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500">정시 대학 추천기</a>
+        <a href="https://canstudy.vercel.app/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700">내신 기출변형 포털</a>
+        <a href="https://selfstudy-eight.vercel.app/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700">자기주도학습 캠프</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-5 text-center text-xs text-slate-500">
+    <p>© 수능애 (내신수능교육1번지) · 상담 문의: 카카오톡 ID <strong>두 공부</strong> · 010-5769-9021</p>
+  </footer>
+
+  <script>
+    var UNIV_RULES = [
+      { name: '연세대 (유형Ⅰ 인문)', kor: 37.5, math: 25, tam: 25, eng: 12.5, socBonus: 3, note: '국어 강세 · 사탐 3% 가산' },
+      { name: '경희대 (인문)', kor: 40, math: 25, tam: 35, eng: 0, socBonus: 0, note: '국·탐 합 75% (최고)' },
+      { name: '서울시립대 (인문Ⅱ)', kor: 35, math: 25, tam: 20, eng: 20, socBonus: 3, note: '영어 20% · 사탐 3% 가산' },
+      { name: '중앙대 (인문Ⅰ)', kor: 35, math: 30, tam: 35, eng: 0, socBonus: 0, note: '탐구 35% 고비중' },
+      { name: '동국대 (인문)', kor: 35, math: 25, tam: 25, eng: 15, socBonus: 3, note: '수학 25% · 사탐 가산' },
+      { name: '숙명여대 (인문)', kor: 35, math: 25, tam: 25, eng: 15, socBonus: 3, note: '수학 25% · 사탐 3% 가산' },
+      { name: '숭실대 (인문)', kor: 35, math: 20, tam: 25, eng: 20, socBonus: 3, note: '수학 20% (최저 수준)' },
+      { name: '단국대 죽전 (인문)', kor: 35, math: 25, tam: 20, eng: 20, socBonus: 0, note: '국·영 강세 안정 카드' }
+    ];
+
+    var ENG_MAP = { 1: 100, 2: 96, 3: 90, 4: 82 };
+
+    function fillExample() {
+      document.getElementById('in-kor').value = 96;
+      document.getElementById('in-math').value = 80;
+      document.getElementById('in-eng').value = 1;
+      document.getElementById('in-t1').value = 97;
+      document.getElementById('in-t2').value = 96;
+      calcCompare();
+    }
+
+    function calcCompare() {
+      var kor = parseFloat(document.getElementById('in-kor').value) || 0;
+      var math = parseFloat(document.getElementById('in-math').value) || 0;
+      var engG = parseInt(document.getElementById('in-eng').value, 10) || 1;
+      var engScore = ENG_MAP[engG] || 82;
+      var t1 = parseFloat(document.getElementById('in-t1').value) || 0;
+      var t2 = parseFloat(document.getElementById('in-t2').value) || 0;
+      var tamAvg = (t1 + t2) / 2;
+
+      var rows = UNIV_RULES.map(function(u) {
+        var tamEff = tamAvg * (1 + u.socBonus / 100);
+        var wSum = u.kor + u.math + u.tam + u.eng;
+        var score = (kor * u.kor + math * u.math + tamEff * u.tam + engScore * u.eng) / wSum;
+        return { u: u, score: Math.min(100, Math.round(score * 100) / 100) };
+      });
+
+      rows.sort(function(a, b) { return b.score - a.score; });
+
+      var tbody = document.getElementById('compare-tbody');
+      tbody.innerHTML = rows.map(function(r) {
+        var u = r.u;
+        return '<tr class="hover:bg-slate-50">' +
+          '<td class="py-2.5 px-3 font-black text-slate-900">' + u.name + '</td>' +
+          '<td class="py-2.5 px-3 text-center">' + u.kor + '%</td>' +
+          '<td class="py-2.5 px-3 text-center font-bold ' + (u.math <= 25 ? 'text-blue-700' : 'text-slate-600') + '">' + u.math + '%</td>' +
+          '<td class="py-2.5 px-3 text-center">' + u.tam + '%</td>' +
+          '<td class="py-2.5 px-3 text-center">' + (u.eng > 0 ? u.eng + '%' : '감점/가산') + '</td>' +
+          '<td class="py-2.5 px-3 text-center">' + (u.socBonus > 0 ? '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900 font-black">+' + u.socBonus + '%</span>' : '-') + '</td>' +
+          '<td class="py-2.5 px-3 text-right font-black text-blue-800">' + r.score.toFixed(2) + '</td>' +
+          '<td class="py-2.5 px-3 text-slate-600">' + u.note + '</td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    calcCompare();
+  </script>
+</body>
+</html>
