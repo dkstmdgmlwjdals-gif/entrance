@@ -29,29 +29,28 @@
   </header>
 
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
-    <!-- 1. 성적 입력 (과목별 표준점수/백분위/등급 선택 복구) -->
+    <!-- 1. 성적 입력 -->
     <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 class="text-base font-black text-slate-900">1. 수능 성적 입력 (표준점수 · 백분위 · 등급 선택)</h2>
-          <p class="text-xs text-slate-500 mt-0.5">국어·수학·탐구1·탐구2의 지표 유형을 각각 선택할 수 있습니다. 대학이 요구하는 지표가 다르면 선택된 값 기준으로 환산·라인 판정을 합니다.</p>
+          <p class="text-xs text-slate-500 mt-0.5">국어·수학·탐구1·탐구2 지표 유형을 각각 선택한 뒤 성적을 입력하세요.</p>
         </div>
         <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="loadTopSample()" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-extrabold cursor-pointer">
+          <button type="button" onclick="applyPreset('top')" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-extrabold cursor-pointer">
             최상위 예시 (국142/수139/영1/탐구99·98)
           </button>
-          <button type="button" onclick="loadSample()" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 text-xs font-extrabold cursor-pointer">
+          <button type="button" onclick="applyPreset('upper')" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 text-xs font-extrabold cursor-pointer">
             상위 예시 (국132/수121/영1/탐구98·96)
           </button>
         </div>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-        <!-- 국어 -->
         <div class="rounded-xl border border-slate-200 p-3 bg-slate-50/60 space-y-2">
           <div class="flex items-center justify-between">
             <label class="font-black text-slate-800">국어</label>
-            <select id="mode-kor" onchange="onMetricModeChange('kor')" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-[11px] font-bold">
+            <select id="mode-kor" onchange="onModeChange('kor')" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-[11px] font-bold">
               <option value="std" selected>표준점수</option>
               <option value="pct">백분위</option>
               <option value="grade">등급</option>
@@ -61,11 +60,10 @@
           <div id="hint-kor" class="text-[11px] text-slate-500 text-center">표준점수 (50~160)</div>
         </div>
 
-        <!-- 수학 -->
         <div class="rounded-xl border border-slate-200 p-3 bg-slate-50/60 space-y-2">
           <div class="flex items-center justify-between">
             <label class="font-black text-slate-800">수학</label>
-            <select id="mode-math" onchange="onMetricModeChange('math')" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-[11px] font-bold">
+            <select id="mode-math" onchange="onModeChange('math')" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-[11px] font-bold">
               <option value="std" selected>표준점수</option>
               <option value="pct">백분위</option>
               <option value="grade">등급</option>
@@ -75,11 +73,10 @@
           <div id="hint-math" class="text-[11px] text-slate-500 text-center">표준점수 (50~160)</div>
         </div>
 
-        <!-- 탐구1 -->
         <div class="rounded-xl border border-slate-200 p-3 bg-slate-50/60 space-y-2">
           <div class="flex items-center justify-between">
             <label class="font-black text-slate-800">탐구1</label>
-            <select id="mode-t1" onchange="onMetricModeChange('t1')" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-[11px] font-bold">
+            <select id="mode-t1" onchange="onModeChange('t1')" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-[11px] font-bold">
               <option value="pct" selected>백분위</option>
               <option value="std">표준점수</option>
               <option value="grade">등급</option>
@@ -89,11 +86,10 @@
           <div id="hint-t1" class="text-[11px] text-slate-500 text-center">백분위 (0~100)</div>
         </div>
 
-        <!-- 탐구2 -->
         <div class="rounded-xl border border-slate-200 p-3 bg-slate-50/60 space-y-2">
           <div class="flex items-center justify-between">
             <label class="font-black text-slate-800">탐구2</label>
-            <select id="mode-t2" onchange="onMetricModeChange('t2')" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-[11px] font-bold">
+            <select id="mode-t2" onchange="onModeChange('t2')" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-[11px] font-bold">
               <option value="pct" selected>백분위</option>
               <option value="std">표준점수</option>
               <option value="grade">등급</option>
@@ -117,7 +113,7 @@
         </div>
         <div>
           <label class="block font-bold text-slate-700 mb-1">탐구 계열</label>
-          <select id="in-tam-type" onchange="render()" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-black text-center">
+          <select id="in-tam-type" onchange="onTamTypeChange()" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-black text-center">
             <option value="soc" selected>사회탐구</option>
             <option value="sci">과학탐구</option>
           </select>
@@ -141,23 +137,22 @@
       <div id="line-banner" class="text-xs font-bold text-slate-800 bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2"></div>
     </section>
 
-    <!-- 2. 수준별 추천 카드 -->
+    <!-- 2. 수준별 추천 -->
     <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 class="text-base font-black text-slate-900">2. 수준별 후보 추천 (상향 · 적정 · 안정)</h2>
-          <p class="text-xs text-slate-500 mt-0.5">입력한 기준 컷(또는 참고 컷) 대비 격차로 분류합니다. 컷이 비어 있는 대학은 자동 판정에서 제외됩니다.</p>
+          <p class="text-xs text-slate-500 mt-0.5">4번에서 기준 컷(70% 컷)을 넣으면 격차로 자동 분류하고, 미입력 시에는 라인 적합도 기준 참고 카드를 보여줍니다.</p>
         </div>
-        <span class="text-[11px] font-bold text-slate-500">4번에서 기준 컷(70% 컷)을 넣으면 즉시 반영됩니다.</span>
       </div>
       <div id="rec-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- 3. 대학별 환산점수 결과 테이블 -->
+    <!-- 3. 대학별 환산점수 결과 -->
     <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="text-base font-black text-slate-900">3. 대학별 환산점수 결과 (표 조회 방식)</h2>
-        <span class="text-[11px] font-bold text-slate-500">총점 기준이 다르므로 단순 숫자 비교 대신 라인·기준 컷과 함께 보세요.</span>
+        <span class="text-[11px] font-bold text-slate-500">대학별 총점 기준이 다르므로 라인·기준 컷과 함께 보세요.</span>
       </div>
       <div class="overflow-x-auto rounded-xl border border-slate-200">
         <table class="w-full text-left text-xs border-collapse min-w-[860px]">
@@ -180,14 +175,14 @@
       </div>
     </section>
 
-    <!-- 4. 변표 입력 + 기준 컷 입력 -->
+    <!-- 4. 변표 & 기준 컷 관리 -->
     <section class="bg-white rounded-2xl border-2 border-indigo-200 p-5 shadow-xs space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="text-base font-black text-slate-900">4. 변표 직접 입력 &amp; 상담용 기준 컷 관리</h2>
-          <p class="text-xs text-slate-500 mt-0.5">변표(백분위 100~0)와 기준 컷을 브라우저에 저장합니다.</p>
+          <h2 class="text-base font-black text-slate-900">4. 대학별 변환표준점수표 &amp; 기준 컷 관리</h2>
+          <p class="text-xs text-slate-500 mt-0.5">대학을 선택하면 내장 표가 표시됩니다. 수정 후 저장하면 브라우저에 보관됩니다.</p>
         </div>
-        <button type="button" onclick="resetAllTables()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-extrabold cursor-pointer">
+        <button type="button" onclick="resetAll()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-extrabold cursor-pointer">
           전체 기본값 복원
         </button>
       </div>
@@ -196,27 +191,20 @@
         <div class="md:col-span-4 space-y-3">
           <div>
             <label class="block text-xs font-black text-slate-700 mb-1">편집할 대학 선택</label>
-            <select id="edit-univ-select" onchange="loadEditorForSelected()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold"></select>
+            <select id="edit-univ-select" onchange="loadEditor()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold"></select>
           </div>
           <div>
-            <label class="block text-xs font-black text-slate-700 mb-1">기준 컷 (70% 컷 환산점, 미입력 시 자동추천 제외)</label>
-            <input id="edit-cutoff" type="number" step="0.01" placeholder="예: 965.50" oninput="saveCutoffQuick()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-black" />
+            <label class="block text-xs font-black text-slate-700 mb-1">기준 컷 (70% 컷 환산점)</label>
+            <input id="edit-cutoff" type="number" step="0.01" placeholder="예: 965.50" oninput="saveCutoff()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-black" />
           </div>
-          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-[11px] text-slate-600 leading-relaxed">
-            <p class="font-black text-slate-800 mb-1">변표 붙여넣기 예시</p>
-            <code class="block text-[10px] text-slate-700">
-              100 69.24<br/>
-              99 68.44<br/>
-              98 67.43
-            </code>
-          </div>
+          <div id="editor-meta" class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-[11px] text-slate-600 leading-relaxed"></div>
         </div>
         <div class="md:col-span-8 space-y-2">
           <label class="block text-xs font-black text-slate-700">변환표준점수표 (백분위 100~0)</label>
-          <textarea id="edit-conv-text" rows="8" class="w-full rounded-xl border border-slate-300 p-3 text-xs font-mono focus:border-blue-500 focus:outline-none"></textarea>
+          <textarea id="edit-conv-text" rows="9" class="w-full rounded-xl border border-slate-300 p-3 text-xs font-mono focus:border-blue-500 focus:outline-none"></textarea>
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span id="editor-msg" class="text-xs font-bold text-emerald-700"></span>
-            <button type="button" onclick="saveEditorTable()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-black cursor-pointer">
+            <button type="button" onclick="saveEditor()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-black cursor-pointer">
               ✓ 확정 변표 &amp; 기준 컷 저장
             </button>
           </div>
@@ -230,7 +218,7 @@
   </footer>
 
   <script>
-    var STORAGE_KEY = 'suneungae_rec_2027_v2';
+    var STORAGE_KEY = 'suneungae_complete_2027_v1';
 
     var UNIVS = [
       { id: 'yonsei_1', name: '연세대 (유형Ⅰ 인문)', tier: '최상위', engine: 'yonsei', korMul: 1.5, mathMul: 1.0, socBonusPct: 3.0, engMap: { 1: 100, 2: 95, 3: 87.5, 4: 75, 5: 60 }, scaleNum: 950, scaleDen: 800, tamMode: 'sum', label: '2026 PDF', trust: 'verified', note: '사탐 +3% 가산 · 한국사 5등급 -0.2' },
@@ -246,23 +234,26 @@
       { id: 'cuk_2', name: '가톨릭대 (일반Ⅱ)', tier: '중상위', engine: 'cuk_2027', mode: 'gen2', engMap: { 1: 100, 2: 98, 3: 95, 4: 85, 5: 70 }, label: '요강규칙', trust: 'rule', note: '국·수 우수 40% · 변표 발표 대기' }
     ];
 
-    var YONSEI_2026_TABLE = { 100: 70.12, 99: 69.13, 98: 68.09, 97: 67.36, 96: 66.76, 95: 66.16, 94: 65.66, 93: 65.19, 92: 64.74, 91: 64.35, 90: 63.97, 89: 63.57, 88: 63.19, 87: 62.79, 86: 62.44, 85: 62.08, 84: 61.73, 83: 61.38, 82: 61.05, 81: 60.72, 80: 60.36, 79: 60.01, 78: 59.65, 77: 59.30, 76: 58.97, 75: 58.62, 74: 58.22, 73: 57.86, 72: 57.50, 71: 57.16, 70: 56.81, 69: 56.46, 68: 56.12, 67: 55.75, 66: 55.43, 65: 55.06, 64: 54.67, 63: 54.30, 62: 53.92, 61: 53.53, 60: 53.13, 59: 52.72, 58: 52.31, 57: 51.93, 56: 51.57, 55: 51.21, 54: 50.80, 53: 50.44, 52: 50.07, 51: 49.68, 50: 49.27 };
-    var EWHA_2027_SOC = { 100: 68.78, 99: 67.94, 98: 67.04, 97: 66.39, 96: 65.86, 95: 65.38, 94: 64.91, 93: 64.51, 92: 64.05, 91: 63.60, 90: 63.25, 89: 62.83, 88: 62.51, 87: 62.20, 86: 61.90, 85: 61.60, 84: 61.29, 83: 60.98, 82: 60.67, 81: 60.41, 80: 60.13, 79: 59.85, 78: 59.57, 77: 59.30, 76: 59.04, 75: 58.77, 74: 58.49, 73: 58.17, 72: 57.83, 71: 57.49, 70: 57.15, 69: 56.83, 68: 56.52, 67: 56.20, 66: 55.88, 65: 55.55, 64: 55.19, 63: 54.85, 62: 54.54, 61: 54.20, 60: 53.89, 59: 53.51, 58: 53.16, 57: 52.81, 56: 52.42, 55: 51.99, 54: 51.54, 53: 51.15, 52: 50.75, 51: 50.42, 50: 50.10 };
-    var EWHA_2027_SCI = { 100: 69.75, 99: 69.00, 98: 67.88, 97: 67.22, 96: 66.69, 95: 66.14, 94: 65.71, 93: 65.21, 92: 64.72, 91: 64.23, 90: 63.84, 89: 63.47, 88: 63.05, 87: 62.70, 86: 62.40, 85: 62.06, 84: 61.73, 83: 61.43, 82: 61.11, 81: 60.81, 80: 60.50, 79: 60.14, 78: 59.80, 77: 59.50, 76: 59.21, 75: 58.89, 74: 58.54, 73: 58.19, 72: 57.78, 71: 57.41, 70: 57.03, 69: 56.66, 68: 56.32, 67: 55.94, 66: 55.55, 65: 55.18, 64: 54.80, 63: 54.45, 62: 53.99, 61: 53.56, 60: 53.14, 59: 52.71, 58: 52.28, 57: 51.73, 56: 51.32, 55: 50.95, 54: 50.58, 53: 50.20, 52: 49.82, 51: 49.37, 50: 48.99 };
-    var KHU_2027_TABLE = { 100: 69.24, 99: 68.44, 98: 67.43, 97: 66.78, 96: 66.25, 95: 65.72, 94: 65.27, 93: 64.82, 92: 64.35, 91: 63.90, 90: 63.53, 89: 63.13, 88: 62.76, 87: 62.44, 86: 62.13, 85: 61.82, 84: 61.50, 83: 61.18, 82: 60.85, 81: 60.57, 80: 60.27, 79: 59.97, 78: 59.68, 77: 59.39, 76: 59.12, 75: 58.82, 74: 58.52, 73: 58.18, 72: 57.81, 71: 57.45, 70: 57.10, 69: 56.75, 68: 56.43, 67: 56.08, 66: 55.73, 65: 55.37, 64: 55.01, 63: 54.66, 62: 54.28, 61: 53.90, 60: 53.53, 59: 53.13, 58: 52.75, 57: 52.30, 56: 51.90, 55: 51.48, 54: 51.07, 53: 50.69, 52: 50.31, 51: 49.93, 50: 49.57, 49: 49.16, 48: 48.80, 47: 48.44, 46: 48.09, 45: 47.76, 44: 47.40, 43: 47.04, 42: 46.68, 41: 46.31, 40: 45.94, 39: 45.57, 38: 45.25, 37: 44.94, 36: 44.62, 35: 44.30, 34: 43.98, 33: 43.65, 32: 43.34, 31: 43.05, 30: 42.76, 29: 42.47, 28: 42.19, 27: 41.89, 26: 41.56, 25: 41.25, 24: 40.94, 23: 40.65, 22: 40.37, 21: 40.11, 20: 39.83, 19: 39.56, 18: 39.31, 17: 39.05, 16: 38.80, 15: 38.55, 14: 38.27, 13: 37.98, 12: 37.70, 11: 37.41, 10: 37.09, 9: 36.79, 8: 36.45, 7: 36.10, 6: 35.72, 5: 35.29, 4: 34.84, 3: 34.20, 2: 33.50, 1: 32.47, 0: 30.53 };
-    var CAU_2025_TABLE = { 100: 70.00, 99: 69.40, 98: 68.84, 97: 68.32, 96: 67.81, 95: 67.25, 94: 66.90, 93: 66.50, 92: 66.12, 91: 65.84, 90: 65.55, 89: 65.30, 88: 65.03, 87: 64.68, 86: 64.34, 85: 64.02, 84: 63.68, 83: 63.30, 82: 62.97, 81: 62.60, 80: 62.26, 79: 61.90, 78: 61.53, 77: 61.15, 76: 60.81, 75: 60.46, 74: 60.14, 73: 59.73, 72: 59.35, 71: 59.03, 70: 58.71, 69: 58.37, 68: 57.98, 67: 57.57, 66: 57.21, 65: 56.85, 64: 56.49, 63: 56.12, 62: 55.73, 61: 55.33, 60: 54.96, 59: 54.62, 58: 54.29, 57: 53.92, 56: 53.57, 55: 53.18, 54: 52.76, 53: 52.37, 52: 52.04, 51: 51.65, 50: 51.31, 49: 50.97, 48: 50.62, 47: 50.25, 46: 49.83, 45: 49.47, 44: 49.10, 43: 48.77, 42: 48.43, 41: 48.09, 40: 47.78, 39: 47.50, 38: 47.20, 37: 46.89, 36: 46.58, 35: 46.28, 34: 45.98, 33: 45.69, 32: 45.40, 31: 45.12, 30: 44.83, 29: 44.52, 28: 44.23, 27: 43.95, 26: 43.66, 25: 43.37, 24: 43.08, 23: 42.79, 22: 42.53, 21: 42.26, 20: 42.00, 19: 41.76, 18: 41.50, 17: 41.22, 16: 40.94, 15: 40.65, 14: 40.38, 13: 40.11, 12: 39.83, 11: 39.54, 10: 39.19, 9: 38.85, 8: 38.49, 7: 38.11, 6: 37.70, 5: 37.28, 4: 36.89, 3: 36.38, 2: 35.72, 1: 34.55, 0: 32.67 };
+    var YONSEI_2026 = { 100: 70.12, 99: 69.13, 98: 68.09, 97: 67.36, 96: 66.76, 95: 66.16, 94: 65.66, 93: 65.19, 92: 64.74, 91: 64.35, 90: 63.97, 89: 63.57, 88: 63.19, 87: 62.79, 86: 62.44, 85: 62.08, 84: 61.73, 83: 61.38, 82: 61.05, 81: 60.72, 80: 60.36, 79: 60.01, 78: 59.65, 77: 59.30, 76: 58.97, 75: 58.62, 74: 58.22, 73: 57.86, 72: 57.50, 71: 57.16, 70: 56.81, 69: 56.46, 68: 56.12, 67: 55.75, 66: 55.43, 65: 55.06, 64: 54.67, 63: 54.30, 62: 53.92, 61: 53.53, 60: 53.13, 59: 52.72, 58: 52.31, 57: 51.93, 56: 51.57, 55: 51.21, 54: 50.80, 53: 50.44, 52: 50.07, 51: 49.68, 50: 49.27 };
+    var EWHA_SOC = { 100: 68.78, 99: 67.94, 98: 67.04, 97: 66.39, 96: 65.86, 95: 65.38, 94: 64.91, 93: 64.51, 92: 64.05, 91: 63.60, 90: 63.25, 89: 62.83, 88: 62.51, 87: 62.20, 86: 61.90, 85: 61.60, 84: 61.29, 83: 60.98, 82: 60.67, 81: 60.41, 80: 60.13, 79: 59.85, 78: 59.57, 77: 59.30, 76: 59.04, 75: 58.77, 74: 58.49, 73: 58.17, 72: 57.83, 71: 57.49, 70: 57.15, 69: 56.83, 68: 56.52, 67: 56.20, 66: 55.88, 65: 55.55, 64: 55.19, 63: 54.85, 62: 54.54, 61: 54.20, 60: 53.89, 59: 53.51, 58: 53.16, 57: 52.81, 56: 52.42, 55: 51.99, 54: 51.54, 53: 51.15, 52: 50.75, 51: 50.42, 50: 50.10 };
+    var EWHA_SCI = { 100: 69.75, 99: 69.00, 98: 67.88, 97: 67.22, 96: 66.69, 95: 66.14, 94: 65.71, 93: 65.21, 92: 64.72, 91: 64.23, 90: 63.84, 89: 63.47, 88: 63.05, 87: 62.70, 86: 62.40, 85: 62.06, 84: 61.73, 83: 61.43, 82: 61.11, 81: 60.81, 80: 60.50, 79: 60.14, 78: 59.80, 77: 59.50, 76: 59.21, 75: 58.89, 74: 58.54, 73: 58.19, 72: 57.78, 71: 57.41, 70: 57.03, 69: 56.66, 68: 56.32, 67: 55.94, 66: 55.55, 65: 55.18, 64: 54.80, 63: 54.45, 62: 53.99, 61: 53.56, 60: 53.14, 59: 52.71, 58: 52.28, 57: 51.73, 56: 51.32, 55: 50.95, 54: 50.58, 53: 50.20, 52: 49.82, 51: 49.37, 50: 48.99 };
+    var KHU_2027 = { 100: 69.24, 99: 68.44, 98: 67.43, 97: 66.78, 96: 66.25, 95: 65.72, 94: 65.27, 93: 64.82, 92: 64.35, 91: 63.90, 90: 63.53, 89: 63.13, 88: 62.76, 87: 62.44, 86: 62.13, 85: 61.82, 84: 61.50, 83: 61.18, 82: 60.85, 81: 60.57, 80: 60.27, 79: 59.97, 78: 59.68, 77: 59.39, 76: 59.12, 75: 58.82, 74: 58.52, 73: 58.18, 72: 57.81, 71: 57.45, 70: 57.10, 69: 56.75, 68: 56.43, 67: 56.08, 66: 55.73, 65: 55.37, 64: 55.01, 63: 54.66, 62: 54.28, 61: 53.90, 60: 53.53, 59: 53.13, 58: 52.75, 57: 52.30, 56: 51.90, 55: 51.48, 54: 51.07, 53: 50.69, 52: 50.31, 51: 49.93, 50: 49.57, 49: 49.16, 48: 48.80, 47: 48.44, 46: 48.09, 45: 47.76, 44: 47.40, 43: 47.04, 42: 46.68, 41: 46.31, 40: 45.94, 39: 45.57, 38: 45.25, 37: 44.94, 36: 44.62, 35: 44.30, 34: 43.98, 33: 43.65, 32: 43.34, 31: 43.05, 30: 42.76, 29: 42.47, 28: 42.19, 27: 41.89, 26: 41.56, 25: 41.25, 24: 40.94, 23: 40.65, 22: 40.37, 21: 40.11, 20: 39.83, 19: 39.56, 18: 39.31, 17: 39.05, 16: 38.80, 15: 38.55, 14: 38.27, 13: 37.98, 12: 37.70, 11: 37.41, 10: 37.09, 9: 36.79, 8: 36.45, 7: 36.10, 6: 35.72, 5: 35.29, 4: 34.84, 3: 34.20, 2: 33.50, 1: 32.47, 0: 30.53 };
+    var CAU_2025 = { 100: 70.00, 99: 69.40, 98: 68.84, 97: 68.32, 96: 67.81, 95: 67.25, 94: 66.90, 93: 66.50, 92: 66.12, 91: 65.84, 90: 65.55, 89: 65.30, 88: 65.03, 87: 64.68, 86: 64.34, 85: 64.02, 84: 63.68, 83: 63.30, 82: 62.97, 81: 62.60, 80: 62.26, 79: 61.90, 78: 61.53, 77: 61.15, 76: 60.81, 75: 60.46, 74: 60.14, 73: 59.73, 72: 59.35, 71: 59.03, 70: 58.71, 69: 58.37, 68: 57.98, 67: 57.57, 66: 57.21, 65: 56.85, 64: 56.49, 63: 56.12, 62: 55.73, 61: 55.33, 60: 54.96, 59: 54.62, 58: 54.29, 57: 53.92, 56: 53.57, 55: 53.18, 54: 52.76, 53: 52.37, 52: 52.04, 51: 51.65, 50: 51.31, 49: 50.97, 48: 50.62, 47: 50.25, 46: 49.83, 45: 49.47, 44: 49.10, 43: 48.77, 42: 48.43, 41: 48.09, 40: 47.78, 39: 47.50, 38: 47.20, 37: 46.89, 36: 46.58, 35: 46.28, 34: 45.98, 33: 45.69, 32: 45.40, 31: 45.12, 30: 44.83, 29: 44.52, 28: 44.23, 27: 43.95, 26: 43.66, 25: 43.37, 24: 43.08, 23: 42.79, 22: 42.53, 21: 42.26, 20: 42.00, 19: 41.76, 18: 41.50, 17: 41.22, 16: 40.94, 15: 40.65, 14: 40.38, 13: 40.11, 12: 39.83, 11: 39.54, 10: 39.19, 9: 38.85, 8: 38.49, 7: 38.11, 6: 37.70, 5: 37.28, 4: 36.89, 3: 36.38, 2: 35.72, 1: 34.55, 0: 32.67 };
 
     var store = { tables: {}, cutoffs: {} };
 
-    function getEwhaTable(tamType) { return tamType === 'sci' ? EWHA_2027_SCI : EWHA_2027_SOC; }
+    function getBuiltinTable(id, tamType) {
+      if (id === 'yonsei_1' || id === 'yonsei_3') return YONSEI_2026;
+      if (id === 'ewha_hum') return tamType === 'sci' ? EWHA_SCI : EWHA_SOC;
+      if (id === 'khu_hum') return KHU_2027;
+      if (id.indexOf('cau_') === 0) return CAU_2025;
+      return null;
+    }
 
-    function buildDefaultTable(univId) {
+    function buildDefaultTable(id, tamType) {
       var t = {};
-      for (var p = 100; p >= 0; p--) t[p] = null;
-      if (univId === 'yonsei_1' || univId === 'yonsei_3') Object.keys(YONSEI_2026_TABLE).forEach(function(k) { t[+k] = YONSEI_2026_TABLE[k]; });
-      else if (univId === 'ewha_hum') Object.keys(EWHA_2027_SOC).forEach(function(k) { t[+k] = EWHA_2027_SOC[k]; });
-      else if (univId === 'khu_hum') Object.keys(KHU_2027_TABLE).forEach(function(k) { t[+k] = KHU_2027_TABLE[k]; });
-      else if (univId.indexOf('cau_') === 0) Object.keys(CAU_2025_TABLE).forEach(function(k) { t[+k] = CAU_2025_TABLE[k]; });
+      var b = getBuiltinTable(id, tamType);
+      for (var p = 100; p >= 0; p--) t[p] = (b && b[p] !== undefined) ? b[p] : null;
       return t;
     }
 
@@ -271,20 +262,19 @@
       store.tables = store.tables || {};
       store.cutoffs = store.cutoffs || {};
       UNIVS.forEach(function(u) {
-        if (!store.tables[u.id]) store.tables[u.id] = { sourceLabel: u.label, trust: u.trust, table: buildDefaultTable(u.id) };
+        if (!store.tables[u.id]) store.tables[u.id] = { sourceLabel: u.label, trust: u.trust, table: buildDefaultTable(u.id, 'soc') };
       });
     }
 
     function saveStore() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (e) {} }
 
-    function gradeToStd(grade, isTam) {
-      var g = Math.max(1, Math.min(9, Math.round(grade || 1)));
-      if (isTam) return { 1: 68, 2: 65, 3: 61, 4: 56, 5: 50, 6: 44, 7: 38, 8: 33, 9: 28 }[g];
-      return { 1: 140, 2: 131, 3: 122, 4: 112, 5: 102, 6: 92, 7: 82, 8: 72, 9: 62 }[g];
+    function gradeToStd(g, isTam) {
+      g = Math.max(1, Math.min(9, Math.round(g || 1)));
+      return isTam ? ({ 1: 68, 2: 65, 3: 61, 4: 56, 5: 50, 6: 44, 7: 38, 8: 33, 9: 28 }[g]) : ({ 1: 140, 2: 131, 3: 122, 4: 112, 5: 102, 6: 92, 7: 82, 8: 72, 9: 62 }[g]);
     }
 
-    function gradeToPct(grade) {
-      var g = Math.max(1, Math.min(9, Math.round(grade || 1)));
+    function gradeToPct(g) {
+      g = Math.max(1, Math.min(9, Math.round(g || 1)));
       return { 1: 98, 2: 92, 3: 82, 4: 68, 5: 52, 6: 36, 7: 20, 8: 10, 9: 4 }[g];
     }
 
@@ -296,47 +286,40 @@
         var p = Math.max(0, Math.min(100, v));
         return { std: isTam ? p * 0.68 : 80 + p * 0.62, pct: p };
       }
-      var pFromStd = isTam ? Math.max(0, Math.min(100, (v - 28) * 2.3)) : Math.max(0, Math.min(100, (v - 62) * 1.25));
-      return { std: v, pct: pFromStd };
+      return { std: v, pct: isTam ? Math.max(0, Math.min(100, (v - 28) * 2.3)) : Math.max(0, Math.min(100, (v - 62) * 1.25)) };
     }
 
-    function onMetricModeChange(key) {
+    function onModeChange(key) {
       var mode = document.getElementById('mode-' + key).value;
       var inp = document.getElementById('in-' + key);
       var hint = document.getElementById('hint-' + key);
       var isTam = (key === 't1' || key === 't2');
-      if (mode === 'grade') {
-        inp.min = 1; inp.max = 9; inp.step = 1; inp.value = 1;
-        hint.textContent = '등급 (1~9등급)';
-      } else if (mode === 'pct') {
-        inp.min = 0; inp.max = 100; inp.step = 1; inp.value = isTam ? 96 : 95;
-        hint.textContent = '백분위 (0~100)';
-      } else {
-        inp.min = 0; inp.max = 160; inp.step = 0.1; inp.value = isTam ? 66 : 130;
-        hint.textContent = '표준점수';
-      }
+      if (mode === 'grade') { inp.min = 1; inp.max = 9; inp.step = 1; inp.value = 1; hint.textContent = '등급 (1~9등급)'; }
+      else if (mode === 'pct') { inp.min = 0; inp.max = 100; inp.step = 1; inp.value = isTam ? 96 : 95; hint.textContent = '백분위 (0~100)'; }
+      else { inp.min = 0; inp.max = 160; inp.step = 0.1; inp.value = isTam ? 66 : 130; hint.textContent = '표준점수'; }
       render();
     }
 
-    function lookupConv(univId, pct, tamType) {
+    function onTamTypeChange() {
+      loadEditor();
+      render();
+    }
+
+    function lookupConv(id, pct, tamType) {
       var p = Math.round(Math.max(0, Math.min(100, pct)));
-      if (univId === 'ewha_hum') {
-        var recE = store.tables[univId];
-        if (recE && recE.sourceLabel === '사용자확정' && recE.table && recE.table[p] !== null && recE.table[p] !== undefined) return Number(recE.table[p]);
-        return Number(getEwhaTable(tamType)[p]);
-      }
-      var rec = store.tables[univId];
-      if (!rec || !rec.table) return null;
-      var v = rec.table[p];
-      return (v === null || v === undefined || v === '') ? null : Number(v);
+      var rec = store.tables[id];
+      if (rec && rec.sourceLabel === '사용자확정' && rec.table && rec.table[p] !== null && rec.table[p] !== undefined) return Number(rec.table[p]);
+      var b = getBuiltinTable(id, tamType);
+      if (b && b[p] !== undefined) return Number(b[p]);
+      if (rec && rec.table && rec.table[p] !== null && rec.table[p] !== undefined) return Number(rec.table[p]);
+      return null;
     }
 
     function estimateLine(korStd, mathStd, engG, t1Pct, t2Pct) {
       var tamAvg = (t1Pct + t2Pct) / 2;
       var rawIdx = (korStd - 100) * 0.45 + (mathStd - 100) * 0.45 + (tamAvg - 70) * 0.65 - (engG - 1) * 2.2;
       var approxPct = Math.max(50, Math.min(99.8, 82 + rawIdx * 0.35));
-      var tier = approxPct >= 97.5 ? '최상위' : (approxPct >= 92.0 ? '상위' : '중상위');
-      return { approxPct: approxPct, tier: tier };
+      return { approxPct: approxPct, tier: approxPct >= 97.5 ? '최상위' : (approxPct >= 92.0 ? '상위' : '중상위') };
     }
 
     function computeUniv(u, inp) {
@@ -347,7 +330,7 @@
       var t1 = null, t2 = null, score = null, bonusText = '-', engPts = 0, hasConv = true;
 
       if (u.engine === 'ewha_hum') {
-        var eTable = getEwhaTable(tamType);
+        var eTable = tamType === 'sci' ? EWHA_SCI : EWHA_SOC;
         var eMax = eTable[100] || 68.78;
         t1 = lookupConv(u.id, t1Pct, tamType);
         t2 = lookupConv(u.id, t2Pct, tamType);
@@ -356,8 +339,7 @@
         score = ((kor / u.korMax) * 0.3 + (math / u.mathMax) * 0.3 + ((t1 / eMax) * 0.5 + (t2 / eMax) * 0.5) * 0.2 + (engPts / 100) * 0.2) * 1000 + histPts;
         bonusText = '한국사 ' + histPts.toFixed(1);
       } else if (u.engine === 'cau_2027') {
-        t1 = lookupConv(u.id, t1Pct, tamType);
-        t2 = lookupConv(u.id, t2Pct, tamType);
+        t1 = lookupConv(u.id, t1Pct, tamType); t2 = lookupConv(u.id, t2Pct, tamType);
         hasConv = (t1 !== null && t2 !== null);
         engPts = u.engMap[engG] || 86;
         var histPtsC = histG >= 5 ? 9.6 : 10.0;
@@ -365,8 +347,7 @@
         score = hasConv ? (kor * u.korRatio * 5 + math * u.mathRatio * 5 + (t1 + t2) * mul * u.tamRatio * 5 + engPts + histPtsC) * u.suneungRatio : null;
         bonusText = mul > 1 ? '가산 +5%' : '수능90·출결10';
       } else if (u.engine === 'uos_2027') {
-        t1 = lookupConv(u.id, t1Pct, tamType);
-        t2 = lookupConv(u.id, t2Pct, tamType);
+        t1 = lookupConv(u.id, t1Pct, tamType); t2 = lookupConv(u.id, t2Pct, tamType);
         hasConv = (t1 !== null && t2 !== null);
         engPts = u.engMap[engG] || 0;
         var histPenU = histG >= 5 ? -2 : 0;
@@ -374,17 +355,13 @@
         score = hasConv ? (kor / u.korMax) * u.korPts + (math / u.mathMax) * u.mathPts + ((t1 + t2) / 2) * tamMulU * (u.tamPts / 100) + engPts + histPenU : null;
         bonusText = (tamType === 'soc' ? '사탐+3%' : '-') + (histPenU ? ' · 한' + histPenU : '');
       } else if (u.engine === 'cuk_2027') {
-        t1 = Math.round(Math.max(0, Math.min(100, t1Pct)));
-        t2 = Math.round(Math.max(0, Math.min(100, t2Pct)));
+        t1 = Math.round(Math.max(0, Math.min(100, t1Pct))); t2 = Math.round(Math.max(0, Math.min(100, t2Pct)));
         engPts = u.engMap[engG] || 70;
         var histPenK = histG >= 5 ? -1 : 0;
-        score = u.mode === 'gen1'
-          ? (t1 * 0.35 + t2 * 0.25 + Math.max(t1, t2) * 0.20 + engPts * 0.20) * 10 + histPenK
-          : (Math.max(t1, t2) * 0.40 + Math.max(t1, t2) * 0.30 + engPts * 0.30) * 10 + histPenK;
+        score = u.mode === 'gen1' ? (t1 * 0.35 + t2 * 0.25 + Math.max(t1, t2) * 0.20 + engPts * 0.20) * 10 + histPenK : (Math.max(t1, t2) * 0.40 + Math.max(t1, t2) * 0.30 + engPts * 0.30) * 10 + histPenK;
         bonusText = histPenK ? '한' + histPenK : '수능100%';
       } else {
-        t1 = lookupConv(u.id, t1Pct, tamType);
-        t2 = lookupConv(u.id, t2Pct, tamType);
+        t1 = lookupConv(u.id, t1Pct, tamType); t2 = lookupConv(u.id, t2Pct, tamType);
         hasConv = (t1 !== null && t2 !== null);
         engPts = u.engMap[engG] || 0;
         var tamBase = hasConv ? (u.tamMode === 'avg' ? (t1 + t2) / 2 : (t1 + t2)) : 0;
@@ -397,41 +374,25 @@
       var cutRaw = store.cutoffs[u.id];
       var cut = (cutRaw !== undefined && cutRaw !== null && cutRaw !== '') ? Number(cutRaw) : null;
       var verdict = '컷미입력';
-      var diff = null;
       if (score !== null && cut !== null && !isNaN(cut)) {
-        diff = score - cut;
-        if (diff >= 3.0) verdict = '안정';
-        else if (diff >= -3.0) verdict = '적정';
-        else verdict = '상향';
+        var diff = score - cut;
+        verdict = diff >= 3.0 ? '안정' : (diff >= -3.0 ? '적정' : '상향');
       }
-
-      return { u: u, label: label, trust: trust, t1: t1, t2: t2, engPts: engPts, bonusText: bonusText, score: score, cut: cut, diff: diff, verdict: verdict };
+      return { u: u, label: label, trust: trust, t1: t1, t2: t2, engPts: engPts, bonusText: bonusText, score: score, cut: cut, verdict: verdict };
     }
 
-    function loadSample() {
+    function applyPreset(kind) {
       document.getElementById('mode-kor').value = 'std';
       document.getElementById('mode-math').value = 'std';
       document.getElementById('mode-t1').value = 'pct';
       document.getElementById('mode-t2').value = 'pct';
-      document.getElementById('in-kor').value = 132;
-      document.getElementById('in-math').value = 121;
-      document.getElementById('in-t1').value = 98;
-      document.getElementById('in-t2').value = 96;
-      document.getElementById('in-eng').value = 1;
-      document.getElementById('in-tam-type').value = 'soc';
-      document.getElementById('in-hist').value = 1;
-      render();
-    }
-
-    function loadTopSample() {
-      document.getElementById('mode-kor').value = 'std';
-      document.getElementById('mode-math').value = 'std';
-      document.getElementById('mode-t1').value = 'pct';
-      document.getElementById('mode-t2').value = 'pct';
-      document.getElementById('in-kor').value = 142;
-      document.getElementById('in-math').value = 139;
-      document.getElementById('in-t1').value = 99;
-      document.getElementById('in-t2').value = 98;
+      if (kind === 'top') {
+        document.getElementById('in-kor').value = 142; document.getElementById('in-math').value = 139;
+        document.getElementById('in-t1').value = 99; document.getElementById('in-t2').value = 98;
+      } else {
+        document.getElementById('in-kor').value = 132; document.getElementById('in-math').value = 121;
+        document.getElementById('in-t1').value = 98; document.getElementById('in-t2').value = 96;
+      }
       document.getElementById('in-eng').value = 1;
       document.getElementById('in-tam-type').value = 'soc';
       document.getElementById('in-hist').value = 1;
@@ -446,31 +407,37 @@
       }).join('');
     }
 
-    function loadEditorForSelected() {
+    function loadEditor() {
       var id = document.getElementById('edit-univ-select').value;
       var tamType = document.getElementById('in-tam-type').value;
       var rec = store.tables[id];
+      var builtin = getBuiltinTable(id, tamType);
       var lines = [];
       for (var p = 100; p >= 0; p--) {
-        var v = (id === 'ewha_hum' && (!rec || rec.sourceLabel !== '사용자확정')) ? getEwhaTable(tamType)[p] : (rec && rec.table ? rec.table[p] : null);
-        if (v !== null && v !== undefined) lines.push(p + ' ' + Number(v).toFixed(2));
+        var v = null;
+        if (rec && rec.sourceLabel === '사용자확정' && rec.table && rec.table[p] !== null && rec.table[p] !== undefined) v = rec.table[p];
+        else if (builtin && builtin[p] !== undefined) v = builtin[p];
+        else if (rec && rec.table && rec.table[p] !== null && rec.table[p] !== undefined) v = rec.table[p];
+        lines.push(v !== null && v !== undefined ? (p + ' ' + Number(v).toFixed(2)) : (p + ' '));
       }
       document.getElementById('edit-conv-text').value = lines.join('\n');
       var cut = store.cutoffs[id];
       document.getElementById('edit-cutoff').value = (cut !== undefined && cut !== null) ? cut : '';
+      document.getElementById('editor-meta').innerHTML = builtin
+        ? '<strong>내장 표 표시 중</strong> (' + (id === 'ewha_hum' ? (tamType === 'sci' ? '이대 과탐 2027' : '이대 사탐 2027') : (rec && rec.sourceLabel || '')) + ')<br/>저장 시 사용자확정으로 보관됩니다.'
+        : '<strong>변표 미공개 대학</strong><br/>백분위 옆에 숫자를 입력 후 저장하세요.';
       document.getElementById('editor-msg').textContent = '';
     }
 
-    function saveCutoffQuick() {
+    function saveCutoff() {
       var id = document.getElementById('edit-univ-select').value;
       var val = document.getElementById('edit-cutoff').value;
-      if (val === '') delete store.cutoffs[id];
-      else store.cutoffs[id] = Number(val);
+      if (val === '') delete store.cutoffs[id]; else store.cutoffs[id] = Number(val);
       saveStore();
       render();
     }
 
-    function saveEditorTable() {
+    function saveEditor() {
       var id = document.getElementById('edit-univ-select').value;
       var raw = document.getElementById('edit-conv-text').value || '';
       var lines = raw.split(/\r?\n/);
@@ -485,7 +452,7 @@
       });
       if (!count) { document.getElementById('editor-msg').textContent = '유효한 변표 숫자가 없습니다.'; return; }
       store.tables[id] = { sourceLabel: '사용자확정', trust: 'verified', table: nextTable };
-      saveCutoffQuick();
+      saveCutoff();
       saveStore();
       populateSelect();
       document.getElementById('edit-univ-select').value = id;
@@ -493,12 +460,12 @@
       render();
     }
 
-    function resetAllTables() {
+    function resetAll() {
       try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
       store = { tables: {}, cutoffs: {} };
       loadStore();
       populateSelect();
-      loadEditorForSelected();
+      loadEditor();
       render();
     }
 
@@ -507,17 +474,13 @@
       var modeMath = document.getElementById('mode-math').value;
       var modeT1 = document.getElementById('mode-t1').value;
       var modeT2 = document.getElementById('mode-t2').value;
-
       var korNorm = normalizeMetric(document.getElementById('in-kor').value, modeKor, false);
       var mathNorm = normalizeMetric(document.getElementById('in-math').value, modeMath, false);
       var t1Norm = normalizeMetric(document.getElementById('in-t1').value, modeT1, true);
       var t2Norm = normalizeMetric(document.getElementById('in-t2').value, modeT2, true);
 
       var inp = {
-        korNorm: korNorm,
-        mathNorm: mathNorm,
-        t1Norm: t1Norm,
-        t2Norm: t2Norm,
+        korNorm: korNorm, mathNorm: mathNorm, t1Norm: t1Norm, t2Norm: t2Norm,
         engG: parseInt(document.getElementById('in-eng').value, 10) || 1,
         tamType: document.getElementById('in-tam-type').value,
         histG: parseInt(document.getElementById('in-hist').value, 10) || 1
@@ -527,26 +490,21 @@
 
       document.getElementById('line-banner').innerHTML =
         '<span>1차 라인 추정: <strong class="text-blue-700">' + line.tier + '권 (누적 약 ' + (100 - line.approxPct).toFixed(1) + '%대)</strong></span>' +
-        '<span class="text-slate-600">지표 기준: 국(' + modeKor + ') · 수(' + modeMath + ') · 탐1(' + modeT1 + ') · 탐2(' + modeT2 + ')</span>';
+        '<span class="text-slate-600">지표: 국(' + modeKor + ') · 수(' + modeMath + ') · 탐1(' + modeT1 + ') · 탐2(' + modeT2 + ')</span>';
 
       var rows = UNIVS.map(function(u) { return computeUniv(u, inp); });
       var pool = rows.filter(function(r) { return trustFilter === 'verified_only' ? r.trust === 'verified' : true; });
       if (!pool.length) pool = rows;
 
       var buckets = { 상향: [], 적정: [], 안정: [] };
-      pool.forEach(function(r) {
-        if (r.verdict === '상향') buckets.상향.push(r);
-        else if (r.verdict === '적정') buckets.적정.push(r);
-        else if (r.verdict === '안정') buckets.안정.push(r);
-      });
-
+      pool.forEach(function(r) { if (buckets[r.verdict]) buckets[r.verdict].push(r); });
       var fallbackPool = pool.filter(function(r) { return r.u.tier === line.tier; });
       if (!fallbackPool.length) fallbackPool = pool;
 
-      function cardHtml(title, badgeCls, items, isFallback) {
+      function cardHtml(title, badgeCls, items) {
         var list = items.length ? items.slice(0, 2) : fallbackPool.slice(0, 2);
         return '<div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">' +
-          '<div class="flex items-center justify-between"><span class="font-black text-sm">' + title + '</span><span class="text-[11px] px-2 py-0.5 rounded font-bold ' + badgeCls + '">' + (items.length ? items.length + '곳' : (isFallback ? '라인참고' : '대기')) + '</span></div>' +
+          '<div class="flex items-center justify-between"><span class="font-black text-sm">' + title + '</span><span class="text-[11px] px-2 py-0.5 rounded font-bold ' + badgeCls + '">' + (items.length ? items.length + '곳' : '라인참고') + '</span></div>' +
           list.map(function(r) {
             return '<div class="rounded-lg bg-white border border-slate-200 p-3 space-y-1 text-[11px]">' +
               '<div class="font-black text-slate-900 text-xs">' + r.u.name + '</div>' +
@@ -559,9 +517,9 @@
       }
 
       document.getElementById('rec-grid').innerHTML =
-        cardHtml('상향 후보', 'bg-rose-100 text-rose-800', buckets.상향, true) +
-        cardHtml('적정 후보', 'bg-emerald-100 text-emerald-800', buckets.적정, true) +
-        cardHtml('안정 후보', 'bg-blue-100 text-blue-800', buckets.안정, true);
+        cardHtml('상향 후보', 'bg-rose-100 text-rose-800', buckets.상향) +
+        cardHtml('적정 후보', 'bg-emerald-100 text-emerald-800', buckets.적정) +
+        cardHtml('안정 후보', 'bg-blue-100 text-blue-800', buckets.안정);
 
       document.getElementById('result-tbody').innerHTML = rows.map(function(r) {
         var lineMatch = (r.u.tier === line.tier) ? '<span class="px-1.5 py-0.5 rounded bg-blue-100 text-blue-900 font-bold">일치</span>' : '<span class="text-slate-400">' + r.u.tier + '</span>';
@@ -585,7 +543,7 @@
 
     loadStore();
     populateSelect();
-    loadEditorForSelected();
+    loadEditor();
     render();
   </script>
 </body>
