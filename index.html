@@ -34,20 +34,30 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 class="text-base sm:text-lg font-black text-slate-900">2027 인문계열 반영비율 · 사탐 3% 가산점 빠른 비교</h2>
-          <p class="text-xs text-slate-500 mt-0.5">표준점수·백분위(또는 예상 등급)를 입력하면 수학 반영비율이 낮고 국어·탐구에 유리한 대학 순으로 비교합니다.</p>
+          <p class="text-xs text-slate-500 mt-0.5">백분위·표준점수·등급 중 원하는 기준을 선택해 입력하면 수학 반영비율이 낮고 국어·탐구에 유리한 대학 순으로 비교합니다.</p>
         </div>
         <button type="button" onclick="fillExample()" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 text-xs font-extrabold cursor-pointer">
           예시 성적 넣기 (언매132/확통121/영1/사탐쌍1)
         </button>
       </div>
 
+      <!-- 입력 기준 전환 버튼 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200 text-xs font-extrabold">
+          <button type="button" id="btn-mode-pct" onclick="setMode('pct')" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white transition cursor-pointer">백분위 기준</button>
+          <button type="button" id="btn-mode-std" onclick="setMode('std')" class="px-3 py-1.5 rounded-lg text-slate-700 hover:text-slate-950 transition cursor-pointer">표준점수 기준</button>
+          <button type="button" id="btn-mode-grd" onclick="setMode('grd')" class="px-3 py-1.5 rounded-lg text-slate-700 hover:text-slate-950 transition cursor-pointer">등급 기준</button>
+        </div>
+        <span id="mode-note" class="text-[11px] font-bold text-slate-500">백분위(0~100) 직접 입력 기준</span>
+      </div>
+
       <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
         <div>
-          <label class="block font-bold text-slate-700 mb-1">국어 백분위</label>
+          <label id="lbl-kor" class="block font-bold text-slate-700 mb-1">국어 백분위</label>
           <input id="in-kor" type="number" min="0" max="100" value="96" oninput="calcCompare()" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-black text-center" />
         </div>
         <div>
-          <label class="block font-bold text-slate-700 mb-1">수학 백분위</label>
+          <label id="lbl-math" class="block font-bold text-slate-700 mb-1">수학 백분위</label>
           <input id="in-math" type="number" min="0" max="100" value="80" oninput="calcCompare()" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-black text-center" />
         </div>
         <div>
@@ -57,17 +67,20 @@
             <option value="2">2등급</option>
             <option value="3">3등급</option>
             <option value="4">4등급</option>
+            <option value="5">5등급</option>
           </select>
         </div>
         <div>
-          <label class="block font-bold text-slate-700 mb-1">사탐1 백분위</label>
+          <label id="lbl-t1" class="block font-bold text-slate-700 mb-1">사탐1 백분위</label>
           <input id="in-t1" type="number" min="0" max="100" value="97" oninput="calcCompare()" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-black text-center" />
         </div>
         <div>
-          <label class="block font-bold text-slate-700 mb-1">사탐2 백분위</label>
+          <label id="lbl-t2" class="block font-bold text-slate-700 mb-1">사탐2 백분위</label>
           <input id="in-t2" type="number" min="0" max="100" value="96" oninput="calcCompare()" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-black text-center" />
         </div>
       </div>
+
+      <p id="conv-preview" class="text-[11px] font-bold text-blue-800 bg-blue-50/70 border border-blue-100 rounded-xl px-3 py-2"></p>
 
       <div class="overflow-x-auto rounded-xl border border-slate-200">
         <table class="w-full text-left text-xs border-collapse min-w-[600px]">
@@ -170,25 +183,118 @@
       { name: '단국대 죽전 (인문)', kor: 35, math: 25, tam: 20, eng: 20, socBonus: 0, note: '국·영 강세 안정 카드' }
     ];
 
-    var ENG_MAP = { 1: 100, 2: 96, 3: 90, 4: 82 };
+    var ENG_MAP = { 1: 100, 2: 96, 3: 90, 4: 82, 5: 70 };
+    var GRD_TO_PCT = { 1: 97, 2: 92, 3: 83, 4: 68, 5: 50, 6: 31, 7: 17, 8: 7, 9: 2 };
+    var currentMode = 'pct';
 
-    function fillExample() {
-      document.getElementById('in-kor').value = 96;
-      document.getElementById('in-math').value = 80;
-      document.getElementById('in-eng').value = 1;
-      document.getElementById('in-t1').value = 97;
-      document.getElementById('in-t2').value = 96;
+    function stdToPct(std, area) {
+      var s = parseFloat(std) || 0;
+      if (s <= 0) return 0;
+      if (area === 'tam') {
+        return Math.max(1, Math.min(100, Math.round((50 + (s - 50) * 2.7) * 10) / 10));
+      }
+      var center = (area === 'kor') ? 105 : 104;
+      return Math.max(1, Math.min(100, Math.round((50 + (s - center) * 1.75) * 10) / 10));
+    }
+
+    function pctToStd(pct, area) {
+      var p = parseFloat(pct) || 0;
+      if (p <= 0) return 0;
+      if (area === 'tam') {
+        return Math.round(50 + (p - 50) / 2.7);
+      }
+      var center = (area === 'kor') ? 105 : 104;
+      return Math.round(center + (p - 50) / 1.75);
+    }
+
+    function pctToGrd(pct) {
+      if (pct >= 96) return 1;
+      if (pct >= 89) return 2;
+      if (pct >= 77) return 3;
+      if (pct >= 60) return 4;
+      if (pct >= 40) return 5;
+      if (pct >= 23) return 6;
+      if (pct >= 11) return 7;
+      if (pct >= 4) return 8;
+      return 9;
+    }
+
+    function setMode(nextMode) {
+      if (currentMode === nextMode) return;
+      var prev = currentMode;
+      currentMode = nextMode;
+
+      [
+        { id: 'in-kor', area: 'kor' },
+        { id: 'in-math', area: 'math' },
+        { id: 'in-t1', area: 'tam' },
+        { id: 'in-t2', area: 'tam' }
+      ].forEach(function(item) {
+        var el = document.getElementById(item.id);
+        var val = parseFloat(el.value) || 0;
+        var basePct = prev === 'pct' ? val : (prev === 'std' ? stdToPct(val, item.area) : (GRD_TO_PCT[Math.max(1, Math.min(9, Math.round(val)))] || 60));
+
+        if (nextMode === 'pct') {
+          el.min = 0; el.max = 100; el.value = Math.round(basePct);
+        } else if (nextMode === 'std') {
+          el.min = 0; el.max = item.area === 'tam' ? 100 : 155; el.value = pctToStd(basePct, item.area);
+        } else {
+          el.min = 1; el.max = 9; el.value = pctToGrd(basePct);
+        }
+      });
+
+      var activeCls = 'px-3 py-1.5 rounded-lg bg-slate-900 text-white transition cursor-pointer';
+      var idleCls = 'px-3 py-1.5 rounded-lg text-slate-700 hover:text-slate-950 transition cursor-pointer';
+      document.getElementById('btn-mode-pct').className = nextMode === 'pct' ? activeCls : idleCls;
+      document.getElementById('btn-mode-std').className = nextMode === 'std' ? activeCls : idleCls;
+      document.getElementById('btn-mode-grd').className = nextMode === 'grd' ? activeCls : idleCls;
+
+      var unitTxt = nextMode === 'pct' ? '백분위' : (nextMode === 'std' ? '표준점수' : '등급');
+      document.getElementById('lbl-kor').textContent = '국어 ' + unitTxt;
+      document.getElementById('lbl-math').textContent = '수학 ' + unitTxt;
+      document.getElementById('lbl-t1').textContent = '사탐1 ' + unitTxt;
+      document.getElementById('lbl-t2').textContent = '사탐2 ' + unitTxt;
+      document.getElementById('mode-note').textContent = nextMode === 'pct'
+        ? '백분위(0~100) 직접 입력 기준'
+        : (nextMode === 'std' ? '표준점수 입력 시 근사 백분위로 자동 환산하여 비교' : '등급(1~9) 입력 시 근사 백분위로 자동 환산하여 비교');
+
       calcCompare();
     }
 
+    function fillExample() {
+      if (currentMode !== 'std') {
+        setMode('std');
+      }
+      document.getElementById('in-kor').value = 132;
+      document.getElementById('in-math').value = 121;
+      document.getElementById('in-eng').value = 1;
+      document.getElementById('in-t1').value = 67;
+      document.getElementById('in-t2').value = 66;
+      calcCompare();
+    }
+
+    function toEffPct(val, area) {
+      if (currentMode === 'pct') return Math.max(0, Math.min(100, val));
+      if (currentMode === 'std') return stdToPct(val, area);
+      return GRD_TO_PCT[Math.max(1, Math.min(9, Math.round(val)))] || 60;
+    }
+
     function calcCompare() {
-      var kor = parseFloat(document.getElementById('in-kor').value) || 0;
-      var math = parseFloat(document.getElementById('in-math').value) || 0;
+      var kRaw = parseFloat(document.getElementById('in-kor').value) || 0;
+      var mRaw = parseFloat(document.getElementById('in-math').value) || 0;
+      var t1Raw = parseFloat(document.getElementById('in-t1').value) || 0;
+      var t2Raw = parseFloat(document.getElementById('in-t2').value) || 0;
+
+      var kor = toEffPct(kRaw, 'kor');
+      var math = toEffPct(mRaw, 'math');
+      var t1 = toEffPct(t1Raw, 'tam');
+      var t2 = toEffPct(t2Raw, 'tam');
       var engG = parseInt(document.getElementById('in-eng').value, 10) || 1;
-      var engScore = ENG_MAP[engG] || 82;
-      var t1 = parseFloat(document.getElementById('in-t1').value) || 0;
-      var t2 = parseFloat(document.getElementById('in-t2').value) || 0;
+      var engScore = ENG_MAP[engG] || 70;
       var tamAvg = (t1 + t2) / 2;
+
+      document.getElementById('conv-preview').textContent =
+        '적용 환산 백분위 → 국어 ' + kor.toFixed(1) + '% · 수학 ' + math.toFixed(1) + '% · 영어 ' + engG + '등급 · 사탐1 ' + t1.toFixed(1) + '% · 사탐2 ' + t2.toFixed(1) + '% (평균 ' + tamAvg.toFixed(1) + '%)';
 
       var rows = UNIV_RULES.map(function(u) {
         var tamEff = tamAvg * (1 + u.socBonus / 100);
