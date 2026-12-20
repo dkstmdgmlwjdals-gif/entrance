@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>수능애 · 2027 정시 변표 조회 &amp; 수준별 추천기</title>
+  <title>수능애 · 2027 정시 즉시 진단 &amp; 변표 조회기</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
@@ -19,7 +19,7 @@
     <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-2">
       <div>
         <span class="text-xs font-black text-blue-700 tracking-wide">내신수능교육1번지</span>
-        <h1 class="text-lg sm:text-xl font-black text-slate-900">수능애 · 2027 정시 변표 조회 &amp; 수준별 추천기</h1>
+        <h1 class="text-lg sm:text-xl font-black text-slate-900">수능애 · 2027 정시 즉시 진단 &amp; 변표 조회기</h1>
       </div>
       <div class="flex items-center gap-2 text-xs font-bold">
         <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">카톡 ID: 두 공부</span>
@@ -34,14 +34,14 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 class="text-base font-black text-slate-900">1. 수능 성적 입력 (표준점수 · 백분위 · 등급 선택)</h2>
-          <p class="text-xs text-slate-500 mt-0.5">국어·수학·탐구1·탐구2 지표 유형을 각각 선택한 뒤 성적을 입력하세요.</p>
+          <p class="text-xs text-slate-500 mt-0.5">성적을 넣으면 컷 미입력 상태에서도 표점 합·강약점·지원 가능 라인이 바로 나옵니다.</p>
         </div>
         <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="applyPreset('top')" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-extrabold cursor-pointer">
-            최상위 예시 (국142/수139/영1/탐구99·98)
+          <button type="button" onclick="applyPreset('search385')" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-extrabold cursor-pointer">
+            방금 검색 조합 (132/121/영1/70·62)
           </button>
-          <button type="button" onclick="applyPreset('upper')" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 text-xs font-extrabold cursor-pointer">
-            상위 예시 (국132/수121/영1/탐구98·96)
+          <button type="button" onclick="applyPreset('top')" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-extrabold cursor-pointer">
+            최상위 (142/139/영1/99·98%)
           </button>
         </div>
       </div>
@@ -57,7 +57,7 @@
             </select>
           </div>
           <input id="in-kor" type="number" step="0.1" value="132" oninput="render()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-black text-center" />
-          <div id="hint-kor" class="text-[11px] text-slate-500 text-center">표준점수 (50~160)</div>
+          <div id="hint-kor" class="text-[11px] text-slate-500 text-center">표준점수</div>
         </div>
 
         <div class="rounded-xl border border-slate-200 p-3 bg-slate-50/60 space-y-2">
@@ -70,37 +70,37 @@
             </select>
           </div>
           <input id="in-math" type="number" step="0.1" value="121" oninput="render()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-black text-center" />
-          <div id="hint-math" class="text-[11px] text-slate-500 text-center">표준점수 (50~160)</div>
+          <div id="hint-math" class="text-[11px] text-slate-500 text-center">표준점수</div>
         </div>
 
         <div class="rounded-xl border border-slate-200 p-3 bg-slate-50/60 space-y-2">
           <div class="flex items-center justify-between">
             <label class="font-black text-slate-800">탐구1</label>
             <select id="mode-t1" onchange="onModeChange('t1')" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-[11px] font-bold">
-              <option value="pct" selected>백분위</option>
-              <option value="std">표준점수</option>
+              <option value="std" selected>표준점수</option>
+              <option value="pct">백분위</option>
               <option value="grade">등급</option>
             </select>
           </div>
-          <input id="in-t1" type="number" step="0.1" value="98" oninput="render()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-black text-center" />
-          <div id="hint-t1" class="text-[11px] text-slate-500 text-center">백분위 (0~100)</div>
+          <input id="in-t1" type="number" step="0.1" value="70" oninput="render()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-black text-center" />
+          <div id="hint-t1" class="text-[11px] text-slate-500 text-center">표준점수</div>
         </div>
 
         <div class="rounded-xl border border-slate-200 p-3 bg-slate-50/60 space-y-2">
           <div class="flex items-center justify-between">
             <label class="font-black text-slate-800">탐구2</label>
             <select id="mode-t2" onchange="onModeChange('t2')" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-[11px] font-bold">
-              <option value="pct" selected>백분위</option>
-              <option value="std">표준점수</option>
+              <option value="std" selected>표준점수</option>
+              <option value="pct">백분위</option>
               <option value="grade">등급</option>
             </select>
           </div>
-          <input id="in-t2" type="number" step="0.1" value="96" oninput="render()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-black text-center" />
-          <div id="hint-t2" class="text-[11px] text-slate-500 text-center">백분위 (0~100)</div>
+          <input id="in-t2" type="number" step="0.1" value="62" oninput="render()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-black text-center" />
+          <div id="hint-t2" class="text-[11px] text-slate-500 text-center">표준점수</div>
         </div>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
         <div>
           <label class="block font-bold text-slate-700 mb-1">영어 등급</label>
           <select id="in-eng" onchange="render()" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-black text-center">
@@ -125,41 +125,34 @@
             <option value="5">5등급</option>
           </select>
         </div>
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">추천 필터</label>
-          <select id="in-trust-filter" onchange="render()" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-black text-center">
-            <option value="verified_only" selected>PDF/확정 우선</option>
-            <option value="all">참고/규칙 포함</option>
-          </select>
-        </div>
       </div>
-
-      <div id="line-banner" class="text-xs font-bold text-slate-800 bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2"></div>
     </section>
 
-    <!-- 2. 수준별 추천 -->
-    <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+    <!-- 2. 즉시 진단 요약 & 지원 가능 대학군 -->
+    <section class="bg-white rounded-2xl border-2 border-blue-200 p-5 shadow-xs space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="text-base font-black text-slate-900">2. 수준별 후보 추천 (상향 · 적정 · 안정)</h2>
-          <p class="text-xs text-slate-500 mt-0.5">4번에서 기준 컷(70% 컷)을 넣으면 격차로 자동 분류하고, 미입력 시에는 라인 적합도 기준 참고 카드를 보여줍니다.</p>
+          <h2 class="text-base font-black text-slate-900">2. 즉시 정시 진단 리포트 (구간 추정 기반)</h2>
+          <p class="text-xs text-slate-500 mt-0.5">국·수·탐(2) 표점 합계와 영역별 강약점으로 지원 가능 대학군을 바로 제안합니다.</p>
         </div>
+        <span class="text-[11px] font-black px-2.5 py-1 rounded-lg bg-blue-50 text-blue-800">구간 추정 참고</span>
       </div>
-      <div id="rec-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+
+      <div id="diag-summary" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs"></div>
+      <div id="diag-cards" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
     </section>
 
     <!-- 3. 대학별 환산점수 결과 -->
     <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-base font-black text-slate-900">3. 대학별 환산점수 결과 (표 조회 방식)</h2>
-        <span class="text-[11px] font-bold text-slate-500">대학별 총점 기준이 다르므로 라인·기준 컷과 함께 보세요.</span>
+        <h2 class="text-base font-black text-slate-900">3. 주요 대학별 환산점수 계산표</h2>
+        <span class="text-[11px] font-bold text-slate-500">4번에 기준 컷을 넣으면 ‘확정 판정’, 없으면 ‘라인 참고’로 표시됩니다.</span>
       </div>
       <div class="overflow-x-auto rounded-xl border border-slate-200">
-        <table class="w-full text-left text-xs border-collapse min-w-[860px]">
+        <table class="w-full text-left text-xs border-collapse min-w-[820px]">
           <thead>
             <tr class="bg-slate-900 text-white font-bold">
               <th class="py-2.5 px-3">대학 · 유형</th>
-              <th class="py-2.5 px-3 text-center">라인 적합</th>
               <th class="py-2.5 px-3 text-center">탐구1 변표</th>
               <th class="py-2.5 px-3 text-center">탐구2 변표</th>
               <th class="py-2.5 px-3 text-center">가산/보정</th>
@@ -167,7 +160,7 @@
               <th class="py-2.5 px-3 text-right">최종 환산점</th>
               <th class="py-2.5 px-3 text-right">기준 컷</th>
               <th class="py-2.5 px-3 text-center">판정</th>
-              <th class="py-2.5 px-3 text-center">신뢰도</th>
+              <th class="py-2.5 px-3 text-center">데이터</th>
             </tr>
           </thead>
           <tbody id="result-tbody" class="divide-y divide-slate-100 bg-white"></tbody>
@@ -180,7 +173,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 class="text-base font-black text-slate-900">4. 대학별 변환표준점수표 &amp; 기준 컷 관리</h2>
-          <p class="text-xs text-slate-500 mt-0.5">대학을 선택하면 내장 표가 표시됩니다. 수정 후 저장하면 브라우저에 보관됩니다.</p>
+          <p class="text-xs text-slate-500 mt-0.5">드롭다운에서 대학을 고르면 내장 표가 표시됩니다. 기준 컷 입력·저장 시 브라우저에 보관됩니다.</p>
         </div>
         <button type="button" onclick="resetAll()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-extrabold cursor-pointer">
           전체 기본값 복원
@@ -195,13 +188,13 @@
           </div>
           <div>
             <label class="block text-xs font-black text-slate-700 mb-1">기준 컷 (70% 컷 환산점)</label>
-            <input id="edit-cutoff" type="number" step="0.01" placeholder="예: 965.50" oninput="saveCutoff()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-black" />
+            <input id="edit-cutoff" type="number" step="0.01" placeholder="예: 910.00" oninput="saveCutoff()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-black" />
           </div>
           <div id="editor-meta" class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-[11px] text-slate-600 leading-relaxed"></div>
         </div>
         <div class="md:col-span-8 space-y-2">
           <label class="block text-xs font-black text-slate-700">변환표준점수표 (백분위 100~0)</label>
-          <textarea id="edit-conv-text" rows="9" class="w-full rounded-xl border border-slate-300 p-3 text-xs font-mono focus:border-blue-500 focus:outline-none"></textarea>
+          <textarea id="edit-conv-text" rows="8" class="w-full rounded-xl border border-slate-300 p-3 text-xs font-mono focus:border-blue-500 focus:outline-none"></textarea>
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span id="editor-msg" class="text-xs font-bold text-emerald-700"></span>
             <button type="button" onclick="saveEditor()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-black cursor-pointer">
@@ -218,49 +211,49 @@
   </footer>
 
   <script>
-    var STORAGE_KEY = 'suneungae_complete_2027_v1';
+    var STORAGE_KEY = 'suneungae_instant_2027_v1';
+
+    var BANDS = [
+      { min: 392, name: '최상위권 (서울대·연고대 상위)', up: ['서울대 경영·경제·인문', '연세대 경영·응용통계'], fit: ['고려대 경영·경제', '연세대 사회·인문계열'], safe: ['성균관대 글로벌경영·경제', '서강대 경영·경제'], tip: '최상위 구간은 표점 1~2점 및 탐구 변표 유불리로 학과 당락이 갈립니다.' },
+      { min: 382, name: '상위권 (서성한 ~ 중경외시)', up: ['성균관대 인문·사회과학', '서강대 인문·사회과학', '한양대 정책·경영·경제'], fit: ['중앙대 경영·경제·사회과학', '경희대 경영·정외·무역', '이화여대 인문·사회'], safe: ['한국외대 LT·LD·어문', '서울시립대 행정·도시·세무', '건국대 상경·인문'], tip: '국어·영어 강점이 크고 수학이 상대적으로 낮은 조합은 수학 비중이 낮은 인문·사회계열과 영어 반영 유리 대학을 우선 탐색하세요.' },
+      { min: 370, name: '중상위권 (건동홍 ~ 국숭세단)', up: ['중앙대·경희대 하위 인문', '서울시립대 인문계열'], fit: ['건국대·동국대·홍익대 인문·상경', '숙명여대 인문·사회'], safe: ['국민대·숭실대·세종대·단국대 인문·경영', '가톨릭대 자유전공·인문사회'], tip: '탐구 1과목 반영 또는 국어·영어 비중이 높은 대학을 고르면 체감 환산점이 유리하게 나옵니다.' },
+      { min: 0, name: '중위권 이하 (인서울 중하위 · 수도권)', up: ['국민대·숭실대·단국대 인문'], fit: ['광운대·명지대·상명대·가톨릭대 인문', '경기권 주요 대학'], safe: ['수원대·한신대·강남대·인천권 대학', '국어·영어 우수영역 선택 반영 대학'], tip: '국어·수학 중 우수 영역을 크게 반영하거나 백분위 활용 비율이 높은 전형을 먼저 확인하세요.' }
+    ];
 
     var UNIVS = [
-      { id: 'yonsei_1', name: '연세대 (유형Ⅰ 인문)', tier: '최상위', engine: 'yonsei', korMul: 1.5, mathMul: 1.0, socBonusPct: 3.0, engMap: { 1: 100, 2: 95, 3: 87.5, 4: 75, 5: 60 }, scaleNum: 950, scaleDen: 800, tamMode: 'sum', label: '2026 PDF', trust: 'verified', note: '사탐 +3% 가산 · 한국사 5등급 -0.2' },
-      { id: 'yonsei_3', name: '연세대 (유형Ⅲ 통합)', tier: '최상위', engine: 'yonsei', korMul: 1.0, mathMul: 1.0, socBonusPct: 0.0, engMap: { 1: 100, 2: 95, 3: 87.5, 4: 75, 5: 60 }, scaleNum: 950, scaleDen: 600, tamMode: 'avg', label: '2026 PDF', trust: 'verified', note: '탐구 평균 반영 · 통합계열 기준' },
-      { id: 'ewha_hum', name: '이화여대 (2027 인문계열)', tier: '상위', engine: 'ewha_hum', korMax: 139, mathMax: 139, engMap: { 1: 100, 2: 98, 3: 94, 4: 88, 5: 84 }, histMap: { 1: 10.0, 5: 9.6 }, label: '2027 PDF', trust: 'verified', note: '사탐/과탐 분리변표 반영 · 1,000점+한국사' },
-      { id: 'khu_hum', name: '경희대 (2027 인문계열)', tier: '상위', engine: 'lookup', korMul: 1.0, mathMul: 0.625, socBonusPct: 0.0, engMap: { 1: 0, 2: -4, 3: -8, 4: -12, 5: -16 }, scaleNum: 600, scaleDen: 350, tamMode: 'sum', label: '2027 PDF', trust: 'verified', note: '전체계열 100~0 변표 반영 · 영어 감점형' },
-      { id: 'cau_hum1', name: '중앙대 (사회·경경)', tier: '상위', engine: 'cau_2027', korRatio: 0.30, mathRatio: 0.40, tamRatio: 0.30, bonusType: 'none', engMap: { 1: 100, 2: 98, 3: 95, 4: 92, 5: 86 }, histMap: { 1: 10.0, 5: 9.6 }, suneungRatio: 0.90, label: '2025 참고', trust: 'reference', note: '2027 변표 미공개 · 2025표+2027비율 참고' },
-      { id: 'cau_hum2', name: '중앙대 (인문·사범)', tier: '상위', engine: 'cau_2027', korRatio: 0.35, mathRatio: 0.30, tamRatio: 0.35, bonusType: 'soc', engMap: { 1: 100, 2: 98, 3: 95, 4: 92, 5: 86 }, histMap: { 1: 10.0, 5: 9.6 }, suneungRatio: 0.90, label: '2025 참고', trust: 'reference', note: '사탐 5% 가산 규칙 반영 · 변표 추후공지' },
-      { id: 'cau_nat', name: '중앙대 (자연계열)', tier: '상위', engine: 'cau_2027', korRatio: 0.30, mathRatio: 0.35, tamRatio: 0.35, bonusType: 'sci', engMap: { 1: 100, 2: 98, 3: 95, 4: 92, 5: 86 }, histMap: { 1: 10.0, 5: 9.6 }, suneungRatio: 0.90, label: '2025 참고', trust: 'reference', note: '과탐 5% 가산 규칙 반영 · 변표 추후공지' },
-      { id: 'uos_hum1', name: '서울시립대 (인문Ⅰ)', tier: '상위', engine: 'uos_2027', korPts: 350, mathPts: 350, tamPts: 150, engMap: { 1: 150, 2: 146, 3: 135, 4: 120, 5: 95 }, korMax: 139, mathMax: 139, label: '요강규칙', trust: 'rule', note: '사탐 +3% 가산 · 한국사 5등급 -2점' },
-      { id: 'uos_hum2', name: '서울시립대 (인문Ⅱ)', tier: '상위', engine: 'uos_2027', korPts: 300, mathPts: 400, tamPts: 100, engMap: { 1: 200, 2: 194, 3: 184, 4: 160, 5: 130 }, korMax: 139, mathMax: 139, label: '요강규칙', trust: 'rule', note: '영어 배점 200점 · 변표 12월 발표 대기' },
-      { id: 'cuk_1', name: '가톨릭대 (일반Ⅰ)', tier: '중상위', engine: 'cuk_2027', mode: 'gen1', engMap: { 1: 100, 2: 98, 3: 95, 4: 85, 5: 70 }, label: '요강규칙', trust: 'rule', note: '백분위 반영 · 한국사 5~6등급 -1점' },
-      { id: 'cuk_2', name: '가톨릭대 (일반Ⅱ)', tier: '중상위', engine: 'cuk_2027', mode: 'gen2', engMap: { 1: 100, 2: 98, 3: 95, 4: 85, 5: 70 }, label: '요강규칙', trust: 'rule', note: '국·수 우수 40% · 변표 발표 대기' }
+      { id: 'yonsei_1', name: '연세대 (유형Ⅰ 인문)', engine: 'yonsei', korMul: 1.5, mathMul: 1.0, socBonusPct: 3.0, engMap: { 1: 100, 2: 95, 3: 87.5, 4: 75, 5: 60 }, scaleNum: 950, scaleDen: 800, tamMode: 'sum', label: '2026 PDF', trust: 'verified' },
+      { id: 'ewha_hum', name: '이화여대 (2027 인문계열)', engine: 'ewha_hum', korMax: 139, mathMax: 139, engMap: { 1: 100, 2: 98, 3: 94, 4: 88, 5: 84 }, histMap: { 1: 10.0, 5: 9.6 }, label: '2027 PDF', trust: 'verified' },
+      { id: 'khu_hum', name: '경희대 (2027 인문계열)', engine: 'lookup', korMul: 1.0, mathMul: 0.625, socBonusPct: 0.0, engMap: { 1: 0, 2: -4, 3: -8, 4: -12, 5: -16 }, scaleNum: 600, scaleDen: 350, tamMode: 'sum', label: '2027 PDF', trust: 'verified' },
+      { id: 'cau_hum2', name: '중앙대 (인문·사범)', engine: 'cau_2027', korRatio: 0.35, mathRatio: 0.30, tamRatio: 0.35, bonusType: 'soc', engMap: { 1: 100, 2: 98, 3: 95, 4: 92, 5: 86 }, histMap: { 1: 10.0, 5: 9.6 }, suneungRatio: 0.90, label: '2025 참고', trust: 'reference' },
+      { id: 'uos_hum1', name: '서울시립대 (인문Ⅰ)', engine: 'uos_2027', korPts: 350, mathPts: 350, tamPts: 150, engMap: { 1: 150, 2: 146, 3: 135, 4: 120, 5: 95 }, korMax: 139, mathMax: 139, label: '요강규칙', trust: 'rule' },
+      { id: 'cuk_1', name: '가톨릭대 (일반Ⅰ)', engine: 'cuk_2027', mode: 'gen1', engMap: { 1: 100, 2: 98, 3: 95, 4: 85, 5: 70 }, label: '요강규칙', trust: 'rule' }
     ];
 
     var YONSEI_2026 = { 100: 70.12, 99: 69.13, 98: 68.09, 97: 67.36, 96: 66.76, 95: 66.16, 94: 65.66, 93: 65.19, 92: 64.74, 91: 64.35, 90: 63.97, 89: 63.57, 88: 63.19, 87: 62.79, 86: 62.44, 85: 62.08, 84: 61.73, 83: 61.38, 82: 61.05, 81: 60.72, 80: 60.36, 79: 60.01, 78: 59.65, 77: 59.30, 76: 58.97, 75: 58.62, 74: 58.22, 73: 57.86, 72: 57.50, 71: 57.16, 70: 56.81, 69: 56.46, 68: 56.12, 67: 55.75, 66: 55.43, 65: 55.06, 64: 54.67, 63: 54.30, 62: 53.92, 61: 53.53, 60: 53.13, 59: 52.72, 58: 52.31, 57: 51.93, 56: 51.57, 55: 51.21, 54: 50.80, 53: 50.44, 52: 50.07, 51: 49.68, 50: 49.27 };
     var EWHA_SOC = { 100: 68.78, 99: 67.94, 98: 67.04, 97: 66.39, 96: 65.86, 95: 65.38, 94: 64.91, 93: 64.51, 92: 64.05, 91: 63.60, 90: 63.25, 89: 62.83, 88: 62.51, 87: 62.20, 86: 61.90, 85: 61.60, 84: 61.29, 83: 60.98, 82: 60.67, 81: 60.41, 80: 60.13, 79: 59.85, 78: 59.57, 77: 59.30, 76: 59.04, 75: 58.77, 74: 58.49, 73: 58.17, 72: 57.83, 71: 57.49, 70: 57.15, 69: 56.83, 68: 56.52, 67: 56.20, 66: 55.88, 65: 55.55, 64: 55.19, 63: 54.85, 62: 54.54, 61: 54.20, 60: 53.89, 59: 53.51, 58: 53.16, 57: 52.81, 56: 52.42, 55: 51.99, 54: 51.54, 53: 51.15, 52: 50.75, 51: 50.42, 50: 50.10 };
     var EWHA_SCI = { 100: 69.75, 99: 69.00, 98: 67.88, 97: 67.22, 96: 66.69, 95: 66.14, 94: 65.71, 93: 65.21, 92: 64.72, 91: 64.23, 90: 63.84, 89: 63.47, 88: 63.05, 87: 62.70, 86: 62.40, 85: 62.06, 84: 61.73, 83: 61.43, 82: 61.11, 81: 60.81, 80: 60.50, 79: 60.14, 78: 59.80, 77: 59.50, 76: 59.21, 75: 58.89, 74: 58.54, 73: 58.19, 72: 57.78, 71: 57.41, 70: 57.03, 69: 56.66, 68: 56.32, 67: 55.94, 66: 55.55, 65: 55.18, 64: 54.80, 63: 54.45, 62: 53.99, 61: 53.56, 60: 53.14, 59: 52.71, 58: 52.28, 57: 51.73, 56: 51.32, 55: 50.95, 54: 50.58, 53: 50.20, 52: 49.82, 51: 49.37, 50: 48.99 };
-    var KHU_2027 = { 100: 69.24, 99: 68.44, 98: 67.43, 97: 66.78, 96: 66.25, 95: 65.72, 94: 65.27, 93: 64.82, 92: 64.35, 91: 63.90, 90: 63.53, 89: 63.13, 88: 62.76, 87: 62.44, 86: 62.13, 85: 61.82, 84: 61.50, 83: 61.18, 82: 60.85, 81: 60.57, 80: 60.27, 79: 59.97, 78: 59.68, 77: 59.39, 76: 59.12, 75: 58.82, 74: 58.52, 73: 58.18, 72: 57.81, 71: 57.45, 70: 57.10, 69: 56.75, 68: 56.43, 67: 56.08, 66: 55.73, 65: 55.37, 64: 55.01, 63: 54.66, 62: 54.28, 61: 53.90, 60: 53.53, 59: 53.13, 58: 52.75, 57: 52.30, 56: 51.90, 55: 51.48, 54: 51.07, 53: 50.69, 52: 50.31, 51: 49.93, 50: 49.57, 49: 49.16, 48: 48.80, 47: 48.44, 46: 48.09, 45: 47.76, 44: 47.40, 43: 47.04, 42: 46.68, 41: 46.31, 40: 45.94, 39: 45.57, 38: 45.25, 37: 44.94, 36: 44.62, 35: 44.30, 34: 43.98, 33: 43.65, 32: 43.34, 31: 43.05, 30: 42.76, 29: 42.47, 28: 42.19, 27: 41.89, 26: 41.56, 25: 41.25, 24: 40.94, 23: 40.65, 22: 40.37, 21: 40.11, 20: 39.83, 19: 39.56, 18: 39.31, 17: 39.05, 16: 38.80, 15: 38.55, 14: 38.27, 13: 37.98, 12: 37.70, 11: 37.41, 10: 37.09, 9: 36.79, 8: 36.45, 7: 36.10, 6: 35.72, 5: 35.29, 4: 34.84, 3: 34.20, 2: 33.50, 1: 32.47, 0: 30.53 };
-    var CAU_2025 = { 100: 70.00, 99: 69.40, 98: 68.84, 97: 68.32, 96: 67.81, 95: 67.25, 94: 66.90, 93: 66.50, 92: 66.12, 91: 65.84, 90: 65.55, 89: 65.30, 88: 65.03, 87: 64.68, 86: 64.34, 85: 64.02, 84: 63.68, 83: 63.30, 82: 62.97, 81: 62.60, 80: 62.26, 79: 61.90, 78: 61.53, 77: 61.15, 76: 60.81, 75: 60.46, 74: 60.14, 73: 59.73, 72: 59.35, 71: 59.03, 70: 58.71, 69: 58.37, 68: 57.98, 67: 57.57, 66: 57.21, 65: 56.85, 64: 56.49, 63: 56.12, 62: 55.73, 61: 55.33, 60: 54.96, 59: 54.62, 58: 54.29, 57: 53.92, 56: 53.57, 55: 53.18, 54: 52.76, 53: 52.37, 52: 52.04, 51: 51.65, 50: 51.31, 49: 50.97, 48: 50.62, 47: 50.25, 46: 49.83, 45: 49.47, 44: 49.10, 43: 48.77, 42: 48.43, 41: 48.09, 40: 47.78, 39: 47.50, 38: 47.20, 37: 46.89, 36: 46.58, 35: 46.28, 34: 45.98, 33: 45.69, 32: 45.40, 31: 45.12, 30: 44.83, 29: 44.52, 28: 44.23, 27: 43.95, 26: 43.66, 25: 43.37, 24: 43.08, 23: 42.79, 22: 42.53, 21: 42.26, 20: 42.00, 19: 41.76, 18: 41.50, 17: 41.22, 16: 40.94, 15: 40.65, 14: 40.38, 13: 40.11, 12: 39.83, 11: 39.54, 10: 39.19, 9: 38.85, 8: 38.49, 7: 38.11, 6: 37.70, 5: 37.28, 4: 36.89, 3: 36.38, 2: 35.72, 1: 34.55, 0: 32.67 };
+    var KHU_2027 = { 100: 69.24, 99: 68.44, 98: 67.43, 97: 66.78, 96: 66.25, 95: 65.72, 94: 65.27, 93: 64.82, 92: 64.35, 91: 63.90, 90: 63.53, 89: 63.13, 88: 62.76, 87: 62.44, 86: 62.13, 85: 61.82, 84: 61.50, 83: 61.18, 82: 60.85, 81: 60.57, 80: 60.27, 79: 59.97, 78: 59.68, 77: 59.39, 76: 59.12, 75: 58.82, 74: 58.52, 73: 58.18, 72: 57.81, 71: 57.45, 70: 57.10, 69: 56.75, 68: 56.43, 67: 56.08, 66: 55.73, 65: 55.37, 64: 55.01, 63: 54.66, 62: 54.28, 61: 53.90, 60: 53.53, 59: 53.13, 58: 52.75, 57: 52.30, 56: 51.90, 55: 51.48, 54: 51.07, 53: 50.69, 52: 50.31, 51: 49.93, 50: 49.57 };
+    var CAU_2025 = { 100: 70.00, 99: 69.40, 98: 68.84, 97: 68.32, 96: 67.81, 95: 67.25, 94: 66.90, 93: 66.50, 92: 66.12, 91: 65.84, 90: 65.55, 89: 65.30, 88: 65.03, 87: 64.68, 86: 64.34, 85: 64.02, 84: 63.68, 83: 63.30, 82: 62.97, 81: 62.60, 80: 62.26, 79: 61.90, 78: 61.53, 77: 61.15, 76: 60.81, 75: 60.46, 74: 60.14, 73: 59.73, 72: 59.35, 71: 59.03, 70: 58.71 };
 
     var store = { tables: {}, cutoffs: {} };
 
     function getBuiltinTable(id, tamType) {
-      if (id === 'yonsei_1' || id === 'yonsei_3') return YONSEI_2026;
+      if (id === 'yonsei_1') return YONSEI_2026;
       if (id === 'ewha_hum') return tamType === 'sci' ? EWHA_SCI : EWHA_SOC;
       if (id === 'khu_hum') return KHU_2027;
-      if (id.indexOf('cau_') === 0) return CAU_2025;
+      if (id === 'cau_hum2') return CAU_2025;
       return null;
     }
 
     function buildDefaultTable(id, tamType) {
-      var t = {};
-      var b = getBuiltinTable(id, tamType);
+      var t = {}, b = getBuiltinTable(id, tamType);
       for (var p = 100; p >= 0; p--) t[p] = (b && b[p] !== undefined) ? b[p] : null;
       return t;
     }
 
     function loadStore() {
       try { var raw = localStorage.getItem(STORAGE_KEY); if (raw) store = JSON.parse(raw) || { tables: {}, cutoffs: {} }; } catch (e) {}
-      store.tables = store.tables || {};
-      store.cutoffs = store.cutoffs || {};
+      store.tables = store.tables || {}; store.cutoffs = store.cutoffs || {};
       UNIVS.forEach(function(u) {
         if (!store.tables[u.id]) store.tables[u.id] = { sourceLabel: u.label, trust: u.trust, table: buildDefaultTable(u.id, 'soc') };
       });
@@ -279,14 +272,13 @@
     }
 
     function normalizeMetric(val, mode, isTam) {
-      var v = parseFloat(val);
-      if (isNaN(v)) v = 0;
+      var v = parseFloat(val); if (isNaN(v)) v = 0;
       if (mode === 'grade') return { std: gradeToStd(v, isTam), pct: gradeToPct(v) };
       if (mode === 'pct') {
         var p = Math.max(0, Math.min(100, v));
-        return { std: isTam ? p * 0.68 : 80 + p * 0.62, pct: p };
+        return { std: isTam ? 30 + p * 0.42 : 80 + p * 0.62, pct: p };
       }
-      return { std: v, pct: isTam ? Math.max(0, Math.min(100, (v - 28) * 2.3)) : Math.max(0, Math.min(100, (v - 62) * 1.25)) };
+      return { std: v, pct: isTam ? Math.max(0, Math.min(100, (v - 28) * 2.2)) : Math.max(0, Math.min(100, (v - 62) * 1.25)) };
     }
 
     function onModeChange(key) {
@@ -294,14 +286,29 @@
       var inp = document.getElementById('in-' + key);
       var hint = document.getElementById('hint-' + key);
       var isTam = (key === 't1' || key === 't2');
-      if (mode === 'grade') { inp.min = 1; inp.max = 9; inp.step = 1; inp.value = 1; hint.textContent = '등급 (1~9등급)'; }
-      else if (mode === 'pct') { inp.min = 0; inp.max = 100; inp.step = 1; inp.value = isTam ? 96 : 95; hint.textContent = '백분위 (0~100)'; }
+      if (mode === 'grade') { inp.min = 1; inp.max = 9; inp.step = 1; inp.value = 1; hint.textContent = '등급 (1~9)'; }
+      else if (mode === 'pct') { inp.min = 0; inp.max = 100; inp.step = 1; inp.value = isTam ? 95 : 95; hint.textContent = '백분위 (0~100)'; }
       else { inp.min = 0; inp.max = 160; inp.step = 0.1; inp.value = isTam ? 66 : 130; hint.textContent = '표준점수'; }
       render();
     }
 
-    function onTamTypeChange() {
-      loadEditor();
+    function onTamTypeChange() { loadEditor(); render(); }
+
+    function applyPreset(kind) {
+      if (kind === 'search385') {
+        document.getElementById('mode-kor').value = 'std'; document.getElementById('in-kor').value = 132;
+        document.getElementById('mode-math').value = 'std'; document.getElementById('in-math').value = 121;
+        document.getElementById('mode-t1').value = 'std'; document.getElementById('in-t1').value = 70;
+        document.getElementById('mode-t2').value = 'std'; document.getElementById('in-t2').value = 62;
+      } else {
+        document.getElementById('mode-kor').value = 'std'; document.getElementById('in-kor').value = 142;
+        document.getElementById('mode-math').value = 'std'; document.getElementById('in-math').value = 139;
+        document.getElementById('mode-t1').value = 'pct'; document.getElementById('in-t1').value = 99;
+        document.getElementById('mode-t2').value = 'pct'; document.getElementById('in-t2').value = 98;
+      }
+      document.getElementById('in-eng').value = 1;
+      document.getElementById('in-tam-type').value = 'soc';
+      document.getElementById('in-hist').value = 1;
       render();
     }
 
@@ -311,97 +318,11 @@
       if (rec && rec.sourceLabel === '사용자확정' && rec.table && rec.table[p] !== null && rec.table[p] !== undefined) return Number(rec.table[p]);
       var b = getBuiltinTable(id, tamType);
       if (b && b[p] !== undefined) return Number(b[p]);
-      if (rec && rec.table && rec.table[p] !== null && rec.table[p] !== undefined) return Number(rec.table[p]);
       return null;
     }
 
-    function estimateLine(korStd, mathStd, engG, t1Pct, t2Pct) {
-      var tamAvg = (t1Pct + t2Pct) / 2;
-      var rawIdx = (korStd - 100) * 0.45 + (mathStd - 100) * 0.45 + (tamAvg - 70) * 0.65 - (engG - 1) * 2.2;
-      var approxPct = Math.max(50, Math.min(99.8, 82 + rawIdx * 0.35));
-      return { approxPct: approxPct, tier: approxPct >= 97.5 ? '최상위' : (approxPct >= 92.0 ? '상위' : '중상위') };
-    }
-
-    function computeUniv(u, inp) {
-      var kor = inp.korNorm.std, math = inp.mathNorm.std, engG = inp.engG, t1Pct = inp.t1Norm.pct, t2Pct = inp.t2Norm.pct, tamType = inp.tamType, histG = inp.histG;
-      var rec = store.tables[u.id] || {};
-      var label = rec.sourceLabel || u.label;
-      var trust = rec.trust || u.trust;
-      var t1 = null, t2 = null, score = null, bonusText = '-', engPts = 0, hasConv = true;
-
-      if (u.engine === 'ewha_hum') {
-        var eTable = tamType === 'sci' ? EWHA_SCI : EWHA_SOC;
-        var eMax = eTable[100] || 68.78;
-        t1 = lookupConv(u.id, t1Pct, tamType);
-        t2 = lookupConv(u.id, t2Pct, tamType);
-        engPts = u.engMap[engG] || 84;
-        var histPts = histG >= 5 ? 9.6 : 10.0;
-        score = ((kor / u.korMax) * 0.3 + (math / u.mathMax) * 0.3 + ((t1 / eMax) * 0.5 + (t2 / eMax) * 0.5) * 0.2 + (engPts / 100) * 0.2) * 1000 + histPts;
-        bonusText = '한국사 ' + histPts.toFixed(1);
-      } else if (u.engine === 'cau_2027') {
-        t1 = lookupConv(u.id, t1Pct, tamType); t2 = lookupConv(u.id, t2Pct, tamType);
-        hasConv = (t1 !== null && t2 !== null);
-        engPts = u.engMap[engG] || 86;
-        var histPtsC = histG >= 5 ? 9.6 : 10.0;
-        var mul = ((u.bonusType === 'soc' && tamType === 'soc') || (u.bonusType === 'sci' && tamType === 'sci')) ? 1.05 : 1.0;
-        score = hasConv ? (kor * u.korRatio * 5 + math * u.mathRatio * 5 + (t1 + t2) * mul * u.tamRatio * 5 + engPts + histPtsC) * u.suneungRatio : null;
-        bonusText = mul > 1 ? '가산 +5%' : '수능90·출결10';
-      } else if (u.engine === 'uos_2027') {
-        t1 = lookupConv(u.id, t1Pct, tamType); t2 = lookupConv(u.id, t2Pct, tamType);
-        hasConv = (t1 !== null && t2 !== null);
-        engPts = u.engMap[engG] || 0;
-        var histPenU = histG >= 5 ? -2 : 0;
-        var tamMulU = tamType === 'soc' ? 1.03 : 1.0;
-        score = hasConv ? (kor / u.korMax) * u.korPts + (math / u.mathMax) * u.mathPts + ((t1 + t2) / 2) * tamMulU * (u.tamPts / 100) + engPts + histPenU : null;
-        bonusText = (tamType === 'soc' ? '사탐+3%' : '-') + (histPenU ? ' · 한' + histPenU : '');
-      } else if (u.engine === 'cuk_2027') {
-        t1 = Math.round(Math.max(0, Math.min(100, t1Pct))); t2 = Math.round(Math.max(0, Math.min(100, t2Pct)));
-        engPts = u.engMap[engG] || 70;
-        var histPenK = histG >= 5 ? -1 : 0;
-        score = u.mode === 'gen1' ? (t1 * 0.35 + t2 * 0.25 + Math.max(t1, t2) * 0.20 + engPts * 0.20) * 10 + histPenK : (Math.max(t1, t2) * 0.40 + Math.max(t1, t2) * 0.30 + engPts * 0.30) * 10 + histPenK;
-        bonusText = histPenK ? '한' + histPenK : '수능100%';
-      } else {
-        t1 = lookupConv(u.id, t1Pct, tamType); t2 = lookupConv(u.id, t2Pct, tamType);
-        hasConv = (t1 !== null && t2 !== null);
-        engPts = u.engMap[engG] || 0;
-        var tamBase = hasConv ? (u.tamMode === 'avg' ? (t1 + t2) / 2 : (t1 + t2)) : 0;
-        var bonusRate = tamType === 'soc' ? u.socBonusPct : 0;
-        var histPenY = (histG >= 5 && u.engine === 'yonsei') ? 0.2 : 0;
-        score = hasConv ? (kor * u.korMul + math * u.mathMul + tamBase * (1 + bonusRate / 100) + engPts) * (u.scaleNum / u.scaleDen) - histPenY : null;
-        bonusText = bonusRate > 0 ? '+' + bonusRate + '%' : '-';
-      }
-
-      var cutRaw = store.cutoffs[u.id];
-      var cut = (cutRaw !== undefined && cutRaw !== null && cutRaw !== '') ? Number(cutRaw) : null;
-      var verdict = '컷미입력';
-      if (score !== null && cut !== null && !isNaN(cut)) {
-        var diff = score - cut;
-        verdict = diff >= 3.0 ? '안정' : (diff >= -3.0 ? '적정' : '상향');
-      }
-      return { u: u, label: label, trust: trust, t1: t1, t2: t2, engPts: engPts, bonusText: bonusText, score: score, cut: cut, verdict: verdict };
-    }
-
-    function applyPreset(kind) {
-      document.getElementById('mode-kor').value = 'std';
-      document.getElementById('mode-math').value = 'std';
-      document.getElementById('mode-t1').value = 'pct';
-      document.getElementById('mode-t2').value = 'pct';
-      if (kind === 'top') {
-        document.getElementById('in-kor').value = 142; document.getElementById('in-math').value = 139;
-        document.getElementById('in-t1').value = 99; document.getElementById('in-t2').value = 98;
-      } else {
-        document.getElementById('in-kor').value = 132; document.getElementById('in-math').value = 121;
-        document.getElementById('in-t1').value = 98; document.getElementById('in-t2').value = 96;
-      }
-      document.getElementById('in-eng').value = 1;
-      document.getElementById('in-tam-type').value = 'soc';
-      document.getElementById('in-hist').value = 1;
-      render();
-    }
-
     function populateSelect() {
-      var sel = document.getElementById('edit-univ-select');
-      sel.innerHTML = UNIVS.map(function(u) {
+      document.getElementById('edit-univ-select').innerHTML = UNIVS.map(function(u) {
         var rec = store.tables[u.id] || {};
         return '<option value="' + u.id + '">' + u.name + ' [' + (rec.sourceLabel || u.label) + ']</option>';
       }).join('');
@@ -411,132 +332,117 @@
       var id = document.getElementById('edit-univ-select').value;
       var tamType = document.getElementById('in-tam-type').value;
       var rec = store.tables[id];
-      var builtin = getBuiltinTable(id, tamType);
+      var b = getBuiltinTable(id, tamType);
       var lines = [];
-      for (var p = 100; p >= 0; p--) {
-        var v = null;
-        if (rec && rec.sourceLabel === '사용자확정' && rec.table && rec.table[p] !== null && rec.table[p] !== undefined) v = rec.table[p];
-        else if (builtin && builtin[p] !== undefined) v = builtin[p];
-        else if (rec && rec.table && rec.table[p] !== null && rec.table[p] !== undefined) v = rec.table[p];
+      for (var p = 100; p >= 50; p--) {
+        var v = (rec && rec.sourceLabel === '사용자확정' && rec.table && rec.table[p] !== null) ? rec.table[p] : (b && b[p] !== undefined ? b[p] : null);
         lines.push(v !== null && v !== undefined ? (p + ' ' + Number(v).toFixed(2)) : (p + ' '));
       }
       document.getElementById('edit-conv-text').value = lines.join('\n');
       var cut = store.cutoffs[id];
       document.getElementById('edit-cutoff').value = (cut !== undefined && cut !== null) ? cut : '';
-      document.getElementById('editor-meta').innerHTML = builtin
-        ? '<strong>내장 표 표시 중</strong> (' + (id === 'ewha_hum' ? (tamType === 'sci' ? '이대 과탐 2027' : '이대 사탐 2027') : (rec && rec.sourceLabel || '')) + ')<br/>저장 시 사용자확정으로 보관됩니다.'
-        : '<strong>변표 미공개 대학</strong><br/>백분위 옆에 숫자를 입력 후 저장하세요.';
-      document.getElementById('editor-msg').textContent = '';
+      document.getElementById('editor-meta').innerHTML = b ? '<strong>내장 표 표시 중</strong><br/>저장 시 사용자확정으로 보관됩니다.' : '<strong>변표 미공개 대학</strong><br/>백분위 옆에 숫자를 입력해 저장하세요.';
     }
 
     function saveCutoff() {
       var id = document.getElementById('edit-univ-select').value;
       var val = document.getElementById('edit-cutoff').value;
       if (val === '') delete store.cutoffs[id]; else store.cutoffs[id] = Number(val);
-      saveStore();
-      render();
+      saveStore(); render();
     }
 
     function saveEditor() {
       var id = document.getElementById('edit-univ-select').value;
-      var raw = document.getElementById('edit-conv-text').value || '';
-      var lines = raw.split(/\r?\n/);
-      var nextTable = {};
-      var count = 0;
+      var lines = (document.getElementById('edit-conv-text').value || '').split(/\r?\n/);
+      var next = {}, count = 0;
       lines.forEach(function(line) {
         var parts = line.trim().split(/[\s,]+/);
         if (parts.length >= 2) {
           var pct = parseInt(parts[0], 10), score = parseFloat(parts[1]);
-          if (!isNaN(pct) && pct >= 0 && pct <= 100 && !isNaN(score)) { nextTable[pct] = score; count++; }
+          if (!isNaN(pct) && pct >= 0 && pct <= 100 && !isNaN(score)) { next[pct] = score; count++; }
         }
       });
       if (!count) { document.getElementById('editor-msg').textContent = '유효한 변표 숫자가 없습니다.'; return; }
-      store.tables[id] = { sourceLabel: '사용자확정', trust: 'verified', table: nextTable };
-      saveCutoff();
-      saveStore();
-      populateSelect();
+      store.tables[id] = { sourceLabel: '사용자확정', trust: 'verified', table: next };
+      saveCutoff(); saveStore(); populateSelect();
       document.getElementById('edit-univ-select').value = id;
-      document.getElementById('editor-msg').textContent = '✓ ' + count + '개 구간 확정 변표 저장 완료';
+      document.getElementById('editor-msg').textContent = '✓ ' + count + '개 구간 저장 완료';
       render();
     }
 
     function resetAll() {
       try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
       store = { tables: {}, cutoffs: {} };
-      loadStore();
-      populateSelect();
-      loadEditor();
-      render();
+      loadStore(); populateSelect(); loadEditor(); render();
     }
 
     function render() {
-      var modeKor = document.getElementById('mode-kor').value;
-      var modeMath = document.getElementById('mode-math').value;
-      var modeT1 = document.getElementById('mode-t1').value;
-      var modeT2 = document.getElementById('mode-t2').value;
-      var korNorm = normalizeMetric(document.getElementById('in-kor').value, modeKor, false);
-      var mathNorm = normalizeMetric(document.getElementById('in-math').value, modeMath, false);
-      var t1Norm = normalizeMetric(document.getElementById('in-t1').value, modeT1, true);
-      var t2Norm = normalizeMetric(document.getElementById('in-t2').value, modeT2, true);
+      var korN = normalizeMetric(document.getElementById('in-kor').value, document.getElementById('mode-kor').value, false);
+      var mathN = normalizeMetric(document.getElementById('in-math').value, document.getElementById('mode-math').value, false);
+      var t1N = normalizeMetric(document.getElementById('in-t1').value, document.getElementById('mode-t1').value, true);
+      var t2N = normalizeMetric(document.getElementById('in-t2').value, document.getElementById('mode-t2').value, true);
+      var engG = parseInt(document.getElementById('in-eng').value, 10) || 1;
+      var tamType = document.getElementById('in-tam-type').value;
+      var histG = parseInt(document.getElementById('in-hist').value, 10) || 1;
 
-      var inp = {
-        korNorm: korNorm, mathNorm: mathNorm, t1Norm: t1Norm, t2Norm: t2Norm,
-        engG: parseInt(document.getElementById('in-eng').value, 10) || 1,
-        tamType: document.getElementById('in-tam-type').value,
-        histG: parseInt(document.getElementById('in-hist').value, 10) || 1
-      };
-      var trustFilter = document.getElementById('in-trust-filter').value;
-      var line = estimateLine(korNorm.std, mathNorm.std, inp.engG, t1Norm.pct, t2Norm.pct);
+      var totalStd = korN.std + mathN.std + t1N.std + t2N.std;
+      var band = BANDS.find(function(b) { return totalStd >= b.min; }) || BANDS[BANDS.length - 1];
+      var strength = korN.std >= mathN.std + 6 ? '국어 우위' : (mathN.std >= korN.std + 6 ? '수학 우위' : '국·수 균형');
+      var engNote = engG === 1 ? '영어 1등급(강점)' : ('영어 ' + engG + '등급(감점 체크)');
 
-      document.getElementById('line-banner').innerHTML =
-        '<span>1차 라인 추정: <strong class="text-blue-700">' + line.tier + '권 (누적 약 ' + (100 - line.approxPct).toFixed(1) + '%대)</strong></span>' +
-        '<span class="text-slate-600">지표: 국(' + modeKor + ') · 수(' + modeMath + ') · 탐1(' + modeT1 + ') · 탐2(' + modeT2 + ')</span>';
+      document.getElementById('diag-summary').innerHTML =
+        '<div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5"><div class="text-slate-500 font-bold">국·수·탐(2) 표점 합</div><div class="text-xl font-black text-blue-700 mt-0.5">' + totalStd.toFixed(1) + '점</div></div>' +
+        '<div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5"><div class="text-slate-500 font-bold">추정 지원 라인</div><div class="text-sm font-black text-slate-900 mt-1">' + band.name + '</div></div>' +
+        '<div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5"><div class="text-slate-500 font-bold">성적 밸런스</div><div class="text-sm font-black text-emerald-800 mt-1">' + strength + ' · ' + engNote + '</div></div>';
 
-      var rows = UNIVS.map(function(u) { return computeUniv(u, inp); });
-      var pool = rows.filter(function(r) { return trustFilter === 'verified_only' ? r.trust === 'verified' : true; });
-      if (!pool.length) pool = rows;
+      document.getElementById('diag-cards').innerHTML =
+        '<div class="rounded-xl border border-rose-200 bg-rose-50/50 p-4 space-y-2"><div class="font-black text-sm text-rose-800">상향 지원군</div><ul class="text-xs text-slate-700 space-y-1 list-disc pl-4">' + band.up.map(function(x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' +
+        '<div class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4 space-y-2"><div class="font-black text-sm text-emerald-800">적정 지원군</div><ul class="text-xs text-slate-700 space-y-1 list-disc pl-4">' + band.fit.map(function(x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' +
+        '<div class="rounded-xl border border-blue-200 bg-blue-50/50 p-4 space-y-2"><div class="font-black text-sm text-blue-800">안정 지원군</div><ul class="text-xs text-slate-700 space-y-1 list-disc pl-4">' + band.safe.map(function(x) { return '<li>' + x + '</li>'; }).join('') + '</ul><div class="text-[11px] text-slate-500 pt-1">' + band.tip + '</div></div>';
 
-      var buckets = { 상향: [], 적정: [], 안정: [] };
-      pool.forEach(function(r) { if (buckets[r.verdict]) buckets[r.verdict].push(r); });
-      var fallbackPool = pool.filter(function(r) { return r.u.tier === line.tier; });
-      if (!fallbackPool.length) fallbackPool = pool;
+      document.getElementById('result-tbody').innerHTML = UNIVS.map(function(u) {
+        var t1 = lookupConv(u.id, t1N.pct, tamType);
+        var t2 = lookupConv(u.id, t2N.pct, tamType);
+        var engPts = u.engMap[engG] !== undefined ? u.engMap[engG] : 0;
+        var score = null, bonus = '-';
 
-      function cardHtml(title, badgeCls, items) {
-        var list = items.length ? items.slice(0, 2) : fallbackPool.slice(0, 2);
-        return '<div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">' +
-          '<div class="flex items-center justify-between"><span class="font-black text-sm">' + title + '</span><span class="text-[11px] px-2 py-0.5 rounded font-bold ' + badgeCls + '">' + (items.length ? items.length + '곳' : '라인참고') + '</span></div>' +
-          list.map(function(r) {
-            return '<div class="rounded-lg bg-white border border-slate-200 p-3 space-y-1 text-[11px]">' +
-              '<div class="font-black text-slate-900 text-xs">' + r.u.name + '</div>' +
-              '<div class="text-slate-600">① 기준: ' + r.label + ' (' + r.u.tier + ' 라인)</div>' +
-              '<div class="text-blue-800 font-bold">② 컷 비교: ' + (r.cut !== null && r.score !== null ? '환산 ' + r.score.toFixed(2) + ' / 컷 ' + r.cut.toFixed(2) : '4번에서 기준 컷 입력 시 판정') + '</div>' +
-              '<div class="text-slate-500">③ 포인트: ' + r.u.note + '</div>' +
-            '</div>';
-          }).join('') +
-        '</div>';
-      }
+        if (u.engine === 'ewha_hum') {
+          var eMax = (tamType === 'sci' ? EWHA_SCI : EWHA_SOC)[100];
+          var hp = histG >= 5 ? 9.6 : 10.0;
+          score = ((korN.std / u.korMax) * 0.3 + (mathN.std / u.mathMax) * 0.3 + ((t1 / eMax) * 0.5 + (t2 / eMax) * 0.5) * 0.2 + (engPts / 100) * 0.2) * 1000 + hp;
+          bonus = '한국사 ' + hp.toFixed(1);
+        } else if (u.engine === 'cau_2027' && t1 !== null && t2 !== null) {
+          var mul = tamType === 'soc' ? 1.05 : 1.0;
+          score = (korN.std * u.korRatio * 5 + mathN.std * u.mathRatio * 5 + (t1 + t2) * mul * u.tamRatio * 5 + engPts + (histG >= 5 ? 9.6 : 10.0)) * u.suneungRatio;
+          bonus = mul > 1 ? '사탐+5%' : '-';
+        } else if (u.engine === 'cuk_2027') {
+          t1 = Math.round(t1N.pct); t2 = Math.round(t2N.pct);
+          score = (t1 * 0.35 + t2 * 0.25 + Math.max(t1, t2) * 0.20 + engPts * 0.20) * 10 + (histG >= 5 ? -1 : 0);
+          bonus = '수능100%';
+        } else if (u.engine === 'yonsei' && t1 !== null && t2 !== null) {
+          var br = tamType === 'soc' ? u.socBonusPct : 0;
+          score = (korN.std * u.korMul + mathN.std * u.mathMul + (t1 + t2) * (1 + br / 100) + engPts) * (u.scaleNum / u.scaleDen);
+          bonus = br > 0 ? '+' + br + '%' : '-';
+        } else if (u.engine === 'lookup' && t1 !== null && t2 !== null) {
+          score = (korN.std * u.korMul + mathN.std * u.mathMul + (t1 + t2) + engPts) * (u.scaleNum / u.scaleDen);
+        }
 
-      document.getElementById('rec-grid').innerHTML =
-        cardHtml('상향 후보', 'bg-rose-100 text-rose-800', buckets.상향) +
-        cardHtml('적정 후보', 'bg-emerald-100 text-emerald-800', buckets.적정) +
-        cardHtml('안정 후보', 'bg-blue-100 text-blue-800', buckets.안정);
+        var cutRaw = store.cutoffs[u.id];
+        var cut = (cutRaw !== undefined && cutRaw !== null && cutRaw !== '') ? Number(cutRaw) : null;
+        var verdict = (score !== null && cut !== null) ? (score - cut >= 3 ? '안정' : (score - cut >= -3 ? '적정' : '상향')) : '라인참고';
+        var rec = store.tables[u.id] || {};
+        var badge = u.trust === 'verified' ? '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-black">' + (rec.sourceLabel || u.label) + '</span>' : '<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">' + (rec.sourceLabel || u.label) + '</span>';
 
-      document.getElementById('result-tbody').innerHTML = rows.map(function(r) {
-        var lineMatch = (r.u.tier === line.tier) ? '<span class="px-1.5 py-0.5 rounded bg-blue-100 text-blue-900 font-bold">일치</span>' : '<span class="text-slate-400">' + r.u.tier + '</span>';
-        var trustBadge = r.trust === 'verified'
-          ? '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-black">' + r.label + '</span>'
-          : '<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">' + r.label + '</span>';
         return '<tr class="hover:bg-slate-50">' +
-          '<td class="py-2.5 px-3 font-black text-slate-900">' + r.u.name + '</td>' +
-          '<td class="py-2.5 px-3 text-center">' + lineMatch + '</td>' +
-          '<td class="py-2.5 px-3 text-center font-bold text-blue-700">' + (r.t1 !== null ? Number(r.t1).toFixed(2) : '미입력') + '</td>' +
-          '<td class="py-2.5 px-3 text-center font-bold text-blue-700">' + (r.t2 !== null ? Number(r.t2).toFixed(2) : '미입력') + '</td>' +
-          '<td class="py-2.5 px-3 text-center">' + r.bonusText + '</td>' +
-          '<td class="py-2.5 px-3 text-center">' + r.engPts + '</td>' +
-          '<td class="py-2.5 px-3 text-right font-black text-slate-900">' + (r.score !== null ? r.score.toFixed(2) : '변표대기') + '</td>' +
-          '<td class="py-2.5 px-3 text-right text-slate-600">' + (r.cut !== null ? r.cut.toFixed(2) : '-') + '</td>' +
-          '<td class="py-2.5 px-3 text-center font-bold">' + r.verdict + '</td>' +
-          '<td class="py-2.5 px-3 text-center">' + trustBadge + '</td>' +
+          '<td class="py-2.5 px-3 font-black text-slate-900">' + u.name + '</td>' +
+          '<td class="py-2.5 px-3 text-center font-bold text-blue-700">' + (t1 !== null ? Number(t1).toFixed(2) : '미입력') + '</td>' +
+          '<td class="py-2.5 px-3 text-center font-bold text-blue-700">' + (t2 !== null ? Number(t2).toFixed(2) : '미입력') + '</td>' +
+          '<td class="py-2.5 px-3 text-center">' + bonus + '</td>' +
+          '<td class="py-2.5 px-3 text-center">' + engPts + '</td>' +
+          '<td class="py-2.5 px-3 text-right font-black text-slate-900">' + (score !== null ? score.toFixed(2) : '변표대기') + '</td>' +
+          '<td class="py-2.5 px-3 text-right text-slate-600">' + (cut !== null ? cut.toFixed(2) : '-') + '</td>' +
+          '<td class="py-2.5 px-3 text-center font-bold">' + verdict + '</td>' +
+          '<td class="py-2.5 px-3 text-center">' + badge + '</td>' +
         '</tr>';
       }).join('');
     }
